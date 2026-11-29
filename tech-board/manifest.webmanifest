@@ -1,7 +1,7 @@
 {
- "name": "Tech-Board",
- "short_name": "Tech-Board",
- "description": "Tech-Board für den Technikunterricht.",
+ "name": "Werkstatt-Board",
+ "short_name": "Werkstatt-Board",
+ "description": "Werkstatt-Board für den Technikunterricht in der Werkstatt.",
  "lang": "de",
  "start_url": "./",
  "scope": "./",

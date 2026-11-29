@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Robo-Board</title>
-<meta name="description" content="Robo-Board für das Robotiklabor: alles aus dem Unterrichtsboard plus Sicherheit, Alarm, Treffpunkt, Aufräumphase und Gefährdungen.">
+<title>Tech-Lab-Board</title>
+<!-- Bis 29.11.2026 „Robo-Board“ (Robotiklabor); umbenannt nach dem Fachraumsystem (Tech Lab). Ordner robo-board/, Speicher roboboard.v1 und Cache roboboard- bleiben, damit Lesezeichen, App-Symbole und Einstellungen weiter gehen. -->
+<meta name="description" content="Tech-Lab-Board für das Tech Lab: alles aus dem Unterrichtsboard plus Sicherheit, Alarm, Treffpunkt, Aufräumphase und Gefährdungen.">
 <meta name="author" content="Daniel Beyrodt">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Robo-Board">
+<meta name="apple-mobile-web-app-title" content="Tech-Lab-Board">
 <meta name="theme-color" content="#035591">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -551,7 +552,7 @@ dialog::backdrop{background:rgba(5,10,18,.5)}
 .tk-code::placeholder{font-size:.4em;letter-spacing:0;text-transform:none;font-weight:700;color:var(--muted)}
 body.clean .tk-code{border-color:transparent}
 .tk-hint{font-size:clamp(12px,7cqh,22px);font-weight:700;color:var(--accent)}
-/* ---------- Tech-Board ---------- */
+/* ---------- Werkstatt-Board ---------- */
 /* APE: links Schutzmaßnahmen, rechts das ganze Bild (eingepasst, nie abgeschnitten) */
 .ape-split{flex:1;min-height:0;min-width:0;display:flex;gap:8px;container-type:inline-size}
 .ape-split[hidden]{display:none}
@@ -1018,7 +1019,7 @@ body.tight .tb-chip{min-height:34px;font-size:clamp(12px,1.1vw,16px)}
     <div class="empty" id="empty" hidden>Alle Kacheln sind ausgeblendet.<br>Öffne die Einstellungen (Zahnrad oben rechts).</div>
   </main>
 
-  <footer>Robo-Board · Daniel Beyrodt · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/datenschutz/" target="_blank" rel="noopener">Datenschutz</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/technik/" target="_blank" rel="noopener">Übersicht für Lehrkräfte</a></footer>
+  <footer>Tech-Lab-Board · Daniel Beyrodt · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/datenschutz/" target="_blank" rel="noopener">Datenschutz</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/technik/" target="_blank" rel="noopener">Übersicht für Lehrkräfte</a></footer>
 </div>
 
 <div id="meetView" class="meetv" hidden role="dialog" aria-modal="true" aria-label="Treffpunkt">
@@ -1138,7 +1139,7 @@ body.tight .tb-chip{min-height:34px;font-size:clamp(12px,1.1vw,16px)}
       <button class="btn danger" id="btnReset">Alles zurücksetzen</button>
       <button class="btn primary" id="btnClose">Fertig</button>
     </div>
-    <p style="margin-top:16px;font-size:13px">Robo-Board von Daniel Beyrodt (deinTechniklehrer), Fachmoderator AWT. Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Du darfst das Board teilen und anpassen, nicht kommerziell und unter gleicher Lizenz.</p>
+    <p style="margin-top:16px;font-size:13px">Tech-Lab-Board von Daniel Beyrodt (deinTechniklehrer), Fachmoderator AWT. Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Du darfst das Board teilen und anpassen, nicht kommerziell und unter gleicher Lizenz.</p>
   </div>
 </dialog>
 
@@ -1331,7 +1332,7 @@ function load() {
   catch (e) { return clone(DEF); }
 }
 let S = load();
-// Robo-Board: APE (Robotik, Arduino) einmalig einblenden, alte Auswahl aus dem Tech-Board entfernen
+// Tech-Lab-Board: APE (Robotik, Arduino) einmalig einblenden, alte Auswahl aus dem Werkstatt-Board entfernen
 if ((S.apeRobo || 0) < 2) { S.apeRobo = 2; S.show.ape = false; S.ape = (S.ape || []).filter(a => ['Robotik', 'Arduino'].includes(a)); } // APE anfangs aus
 function cleanPlan() {
   if (!Array.isArray(S.plan)) S.plan = clone(DEF.plan);
@@ -2045,7 +2046,7 @@ function buildSozial() {
   });
 }
 
-/* ================= Fokus (Robo-Board) =================
+/* ================= Fokus (Tech-Lab-Board) =================
    Woran die Klasse heute arbeitet: Dobot, 3D-Druck, Arduino oder freie Wahl. Eigene Zeichnungen. */
 const FOKUS = {
   dobot: { name: 'Dobot', sub: 'Robotik', svg:
@@ -2340,7 +2341,7 @@ function micHelp(err) {
     msg = 'Das Mikrofon wird gerade von einer anderen App benutzt (z. B. Anruf oder Sprachaufnahme). Schließ sie und versuch es nochmal.';
   } else if (IS_ANDROID) {
     msg = isStandalone()
-      ? 'Mikrofon erlauben: Lange auf das Robo-Board-Symbol tippen → App-Info → Berechtigungen → Mikrofon → Erlauben. Hilft das nicht: Android-Einstellungen → Apps → Chrome → Berechtigungen → Mikrofon.'
+      ? 'Mikrofon erlauben: Lange auf das Tech-Lab-Board-Symbol tippen → App-Info → Berechtigungen → Mikrofon → Erlauben. Hilft das nicht: Android-Einstellungen → Apps → Chrome → Berechtigungen → Mikrofon.'
       : 'Mikrofon erlauben: In Chrome links neben der Adresse auf das Symbol tippen → Berechtigungen → Mikrofon → Erlauben. Hilft das nicht: Android-Einstellungen → Apps → Chrome → Berechtigungen → Mikrofon.';
   } else if (IS_IOS) {
     msg = isStandalone()
@@ -2357,7 +2358,7 @@ async function micPermission() {
 function micBlockedHelp() {
   let how;
   if (IS_ANDROID) how = isStandalone()
-    ? 'Lange auf das Robo-Board-Symbol tippen → App-Info → Berechtigungen → Mikrofon → Erlauben. Oder die Seite in Chrome öffnen: Symbol links neben der Adresse → Berechtigungen → Zurücksetzen.'
+    ? 'Lange auf das Tech-Lab-Board-Symbol tippen → App-Info → Berechtigungen → Mikrofon → Erlauben. Oder die Seite in Chrome öffnen: Symbol links neben der Adresse → Berechtigungen → Zurücksetzen.'
     : 'In Chrome links neben der Adresse auf das Symbol tippen → Berechtigungen → Mikrofon einschalten (oder „Berechtigungen zurücksetzen“). Danach die Seite neu laden, dann kommt die Nachfrage wieder.';
   else if (IS_IOS) how = 'In Safari auf „aA“ → Website-Einstellungen → Mikrofon → „Fragen“. Danach die Seite neu laden.';
   else how = 'Links neben der Adresse auf das Schloss- bzw. Einstellungs-Symbol klicken → Mikrofon erlauben bzw. zurücksetzen. Danach die Seite neu laden.';
@@ -2807,7 +2808,7 @@ function bind() {
      (https://tally.so/r/Kp1Mpk, Konto deinTechniklehrer). Board und Cache-Version gehen als versteckte Felder board/version mit. */
   (function fbInit() {
     const a = document.getElementById('fbLink'); if (!a) return;
-    const set = v => { a.href = 'https://tally.so/r/Kp1Mpk?board=' + encodeURIComponent("Robo-Board") + '&version=' + encodeURIComponent(v || 'online'); };
+    const set = v => { a.href = 'https://tally.so/r/Kp1Mpk?board=' + encodeURIComponent("Tech-Lab-Board") + '&version=' + encodeURIComponent(v || 'online'); };
     set('');
     try { caches.keys().then(ks => { const k = ks.find(x => x.startsWith('roboboard-')); if (k) set(k); }).catch(() => {}); } catch (e) {}
   })();
@@ -2976,12 +2977,12 @@ function exportName() {
 async function exportBoard() {
   const data = clone(S);
   data.timer.endAt = null; data.timer.remaining = data.timer.duration; // laufender Timer wird nicht mitgenommen
-  const json = JSON.stringify({ app: 'Robo-Board', format: 1, version: BOARD_VERSION, exported: new Date().toISOString(), data }, null, 2);
+  const json = JSON.stringify({ app: 'Tech-Lab-Board', format: 1, version: BOARD_VERSION, exported: new Date().toISOString(), data }, null, 2);
   const name = exportName();
   const file = new File([json], name, { type: 'application/json' });
   // iPad/Handy: Teilen-Menü (in Dateien sichern, AirDrop, Mail …); sonst normaler Download
   try {
-    if ((IS_IOS || IS_ANDROID) && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Robo-Board' }); return; }
+    if ((IS_IOS || IS_ANDROID) && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Tech-Lab-Board' }); return; }
   } catch (e) { if (e && e.name === 'AbortError') return; }
   const url = URL.createObjectURL(file), a = document.createElement('a');
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -2993,9 +2994,9 @@ function importBoard(file) {
   const rd = new FileReader();
   rd.onload = () => {
     let obj;
-    try { obj = JSON.parse(rd.result); } catch (e) { toast('Die Datei ließ sich nicht lesen. Ist es eine Robo-Board-Datei (.json)?'); return; }
-    const data = obj && (obj.app === 'Robo-Board' || obj.app === 'Tech-Board' || obj.app === 'Unterrichtsboard') && obj.data ? obj.data : obj;
-    if (!data || typeof data !== 'object' || !('show' in data || 'plan' in data)) { toast('Das ist keine Robo-Board-Datei.'); return; }
+    try { obj = JSON.parse(rd.result); } catch (e) { toast('Die Datei ließ sich nicht lesen. Ist es eine Tech-Lab-Board-Datei (.json)?'); return; }
+    const data = obj && (obj.app === 'Tech-Lab-Board' || obj.app === 'Werkstatt-Board' || obj.app === 'Robo-Board' || obj.app === 'Tech-Board' || obj.app === 'Unterrichtsboard') && obj.data ? obj.data : obj;
+    if (!data || typeof data !== 'object' || !('show' in data || 'plan' in data)) { toast('Das ist keine Tech-Lab-Board-Datei.'); return; }
     if (!confirm('Den aktuellen Stand durch die Datei ersetzen?')) return;
     if (mic.on) micStop();
     S = merge(DEF, data); cleanPlan(); cleanReflex(); cleanReflex2(); cleanFlow(); doneFlag = false;
@@ -3015,10 +3016,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
 
-/* ================= Tech-Board ================= */
+/* ================= Werkstatt-Board ================= */
 const tbBlue = b => `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#1565c0"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg>`;
 const tbTri = b => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 46 43H2z" fill="#f5b700" stroke="#111" stroke-width="2.500" stroke-linejoin="round"/><g fill="none" stroke="#111" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg>`;
-const TB_APE = ['Robotik', 'Arduino']; // Robotiklabor
+const TB_APE = ['Robotik', 'Arduino']; // Tech Lab
 const TB_APE_IMG = { Robotik: 'ape-robotik.jpg' }; // Arduino: Foto folgt
 const TB_RULES = [
   ['kipp', 'Fenster auf Kipp', tbBlue('<rect x="13" y="12" width="22" height="25" rx="1"/><path d="M13 37 19 15h22l-6 22"/>')],
@@ -3094,7 +3095,7 @@ function tbRender() {
   $('#apePhotos').innerHTML = TB_APE.filter(a => S.ape.includes(a)).map(a => TB_APE_IMG[a]
     ? `<button type="button" class="tb-photo" data-img="${TB_APE_IMG[a]}" data-name="${a}" aria-label="APE ${a} groß zeigen"><img src="${TB_APE_IMG[a]}" alt="Arbeitsplatzeinrichtung ${a}"></button>`
     : `<div class="tb-photo none">APE ${a}: Bild folgt</div>`).join('');
-  // Robotiklabor: APE ohne Sicherheitssymbole
+  // Tech Lab: APE ohne Sicherheitssymbole
   $('#rules').hidden = true; $('#apeSplit').hidden = !S.ape.length; $('#ruleHint').hidden = !!S.ape.length;
   $('#tApe').classList.toggle('ape-bg', !!S.ape.length); apeFit();
 }
@@ -3299,15 +3300,15 @@ function tbEndClean() {
 
 /* ================= Aufräumplan ================= */
 const CL_TASKS = [
-  /* Aufräumplan Robotiklabor (großer Raum), nach der Vorlage im Robotiklabor der KGS Gronau */
+  /* Aufräumplan Tech Lab (großer Raum), nach der Vorlage im Tech Lab der KGS Gronau */
   { id: 'tische', t: 'Tische', d: 'Kontrollieren, ob die Tische sauber sind. Ist dies nicht der Fall, Tische säubern lassen. Bei Gekritzel der Lehrkraft Bescheid geben. Not-Aus-Schalter reindrücken.', p: 1 },
   { id: 'dobots', t: 'Dobots', d: 'Prüfen auf: richtiger Platz auf dem Wagen, vorhandene Defekte, alle Kabel in der Kiste, alle Grundplatten auf dem Wagen. Wagen nach hinten fahren.', p: 1 },
   { id: 'station', t: 'Dobot Materialstation', d: 'Materialien in den Schränken sortieren. Oberfläche der Werkbank säubern.', p: 1 },
   { id: 'challenges', t: 'Dobot Challenges/\u200bHow-to', d: 'Challenges richtig einsortieren. How-to-Guides einsammeln und zählen (9 Stück). Challenges und Guides auf Verunreinigungen prüfen.', p: 1 },
   { id: 'laptops', t: 'Laptops/\u200bComputermäuse', d: 'Prüfen, ob die Laptops vollständig an ihrem Standort sind und das Netzkabel angeschlossen ist. Kabel der Mäuse richtig aufwickeln.', p: 1 },
-  { id: 'fegen', t: 'Fegen Robotiklabor (großer Raum)', d: 'Den Raum fegen, auch unter den Tischen und unter der Werkbank.', p: 2 },
-  { id: 'druck', t: '3D-Drucker-Raum', d: 'Werkzeuge (Spachtel und Seitenschneider) in ihre Halterungen räumen. 3D-Druck-Reste und Staub neben den Druckern auffegen und in den Müll bringen. Filamentreste in den Behälter dafür räumen.', p: 1 },
-  { id: 'fegen3d', t: 'Fegen 3D-Drucker-Raum', d: 'Den Raum fegen, auch unter der Werkbank, dem Rolltisch und den Regalen.', p: 2 },
+  { id: 'fegen', t: 'Tech Lab fegen', d: 'Den Raum fegen, auch unter den Tischen und unter der Werkbank.', p: 2 },
+  { id: 'druck', t: 'Print Fab', d: 'Werkzeuge (Spachtel und Seitenschneider) in ihre Halterungen räumen. 3D-Druck-Reste und Staub neben den Druckern auffegen und in den Müll bringen. Filamentreste in den Behälter dafür räumen.', p: 1 },
+  { id: 'fegen3d', t: 'Print Fab fegen', d: 'Den Raum fegen, auch unter der Werkbank, dem Rolltisch und den Regalen.', p: 2 },
   { id: 'kaffee', t: 'Kaffeemaschine/\u200bTassen', d: 'Dreckige Tassen im kleinen Raum abwaschen und umgedreht zum Trocknen in die Geschirrkiste stellen. Kaffeemaschine abwischen und Reste des Kaffeepulvers auffegen.', p: 1 },
   { id: 'arduino', t: 'Arduino-Kästen', d: 'Arduino-Kästen in den Schrank bringen. Überprüfen, ob alle Kästen an der richtigen Position sind. Den Schrank abschließen und den Schlüssel der Lehrkraft bringen.', p: 1 }
 ];
@@ -3627,11 +3628,10 @@ const D = {
   'Challenges richtig einsortieren. How-to-Guides einsammeln und zählen (9 Stück). Challenges und Guides auf Verunreinigungen prüfen.': ['File the challenges correctly. Collect and count the how-to guides (9). Check challenges and guides for dirt.', 'Ranger correctement les défis. Ramasser et compter les tutoriels (9). Vérifier que défis et tutoriels sont propres.'],
   'Laptops/\u200bComputermäuse': ['Laptops/\u200bcomputer mice', 'Ordinateurs portables/\u200bsouris'],
   'Prüfen, ob die Laptops vollständig an ihrem Standort sind und das Netzkabel angeschlossen ist. Kabel der Mäuse richtig aufwickeln.': ['Check that all laptops are in their place with the power cable plugged in. Wind up the mouse cables properly.', 'Vérifier que tous les ordinateurs sont à leur place et branchés. Enrouler correctement les câbles des souris.'],
-  'Fegen Robotiklabor (großer Raum)': ['Sweep robotics lab (large room)', 'Balayer le labo de robotique (grande salle)'],
+  'Tech Lab fegen': ['Sweep the Tech Lab', 'Balayer le Tech Lab'],
   'Den Raum fegen, auch unter den Tischen und unter der Werkbank.': ['Sweep the room, also under the tables and the workbench.', 'Balayer la salle, aussi sous les tables et sous l’établi.'],
-  '3D-Drucker-Raum': ['3D printer room', 'Salle des imprimantes 3D'],
   'Werkzeuge (Spachtel und Seitenschneider) in ihre Halterungen räumen. 3D-Druck-Reste und Staub neben den Druckern auffegen und in den Müll bringen. Filamentreste in den Behälter dafür räumen.': ['Put the tools (spatula and side cutters) back in their holders. Sweep up 3D print waste and dust next to the printers and take it to the bin. Put filament scraps in their container.', 'Remettre les outils (spatule et pince coupante) sur leurs supports. Balayer les restes d’impression et la poussière près des imprimantes et les jeter. Mettre les chutes de filament dans leur bac.'],
-  'Fegen 3D-Drucker-Raum': ['Sweep 3D printer room', 'Balayer la salle des imprimantes 3D'],
+  'Print Fab fegen': ['Sweep the Print Fab', 'Balayer le Print Fab'],
   'Den Raum fegen, auch unter der Werkbank, dem Rolltisch und den Regalen.': ['Sweep the room, also under the workbench, the rolling table and the shelves.', 'Balayer la salle, aussi sous l’établi, la table roulante et les étagères.'],
   'Kaffeemaschine/\u200bTassen': ['Coffee machine/\u200bmugs', 'Machine à café/\u200btasses'],
   'Dreckige Tassen im kleinen Raum abwaschen und umgedreht zum Trocknen in die Geschirrkiste stellen. Kaffeemaschine abwischen und Reste des Kaffeepulvers auffegen.': ['Wash dirty mugs in the small room and put them upside down in the dish box to dry. Wipe the coffee machine and sweep up coffee powder.', 'Laver les tasses sales dans la petite salle et les poser à l’envers dans la caisse à vaisselle. Essuyer la machine à café et balayer le café renversé.'],
@@ -3656,7 +3656,7 @@ const D = {
   'Das Waschbecken säubern, in der Umgebung des Waschbeckens kontrollieren, ob der Fußboden trocken ist. Die Handwaschpaste schließen.': ['Clean the sink and check that the floor around it is dry. Close the hand-cleaning paste.', 'Nettoyer le lavabo et vérifier que le sol autour est sec. Refermer la pâte lavante.'],
   'Schülerwerkbänke': ['Workbenches', 'Établis des élèves'],
   'Abfegen, Schraubbacken lose zudrehen und auf Verunreinigungen prüfen (auch die Löcher für die Spannelemente).': ['Sweep them, close the vice jaws loosely and check for dirt (also the holes for the clamping elements).', 'Balayer, refermer les mors sans serrer et vérifier la propreté (aussi les trous des éléments de serrage).'],
-  // Tech-Board
+  // Werkstatt-Board
   'SICHER': ['SAFE', 'SÛR'],
   'UNSICHER': ['UNSAFE', 'PAS SÛR'],
   'ALARM': ['ALARM', 'ALARME'],
@@ -4069,11 +4069,10 @@ const ES = {
   "Challenges richtig einsortieren. How-to-Guides einsammeln und zählen (9 Stück). Challenges und Guides auf Verunreinigungen prüfen.": "Guardar bien los retos. Recoger y contar las guías (9). Comprobar que retos y guías no estén sucios.",
   "Laptops/​Computermäuse": "Portátiles/​ratones",
   "Prüfen, ob die Laptops vollständig an ihrem Standort sind und das Netzkabel angeschlossen ist. Kabel der Mäuse richtig aufwickeln.": "Comprobar que todos los portátiles están en su sitio y con el cable de corriente conectado. Enrollar bien los cables de los ratones.",
-  "Fegen Robotiklabor (großer Raum)": "Barrer el laboratorio de robótica (sala grande)",
+  "Tech Lab fegen": "Barrer el Tech Lab",
   "Den Raum fegen, auch unter den Tischen und unter der Werkbank.": "Barrer la sala, también debajo de las mesas y del banco de trabajo.",
-  "3D-Drucker-Raum": "Sala de impresoras 3D",
   "Werkzeuge (Spachtel und Seitenschneider) in ihre Halterungen räumen. 3D-Druck-Reste und Staub neben den Druckern auffegen und in den Müll bringen. Filamentreste in den Behälter dafür räumen.": "Guardar las herramientas (espátula y alicates de corte) en sus soportes. Barrer los restos de impresión y el polvo junto a las impresoras y tirarlos a la basura. Guardar los restos de filamento en su recipiente.",
-  "Fegen 3D-Drucker-Raum": "Barrer la sala de impresoras 3D",
+  "Print Fab fegen": "Barrer el Print Fab",
   "Den Raum fegen, auch unter der Werkbank, dem Rolltisch und den Regalen.": "Barrer la sala, también debajo del banco de trabajo, la mesa con ruedas y las estanterías.",
   "Kaffeemaschine/​Tassen": "Cafetera/​tazas",
   "Dreckige Tassen im kleinen Raum abwaschen und umgedreht zum Trocknen in die Geschirrkiste stellen. Kaffeemaschine abwischen und Reste des Kaffeepulvers auffegen.": "Fregar las tazas sucias en la sala pequeña y ponerlas boca abajo en la caja de vajilla para que se sequen. Limpiar la cafetera y barrer los restos de café molido.",

@@ -1,4 +1,4 @@
-Tech-Board, Daniel Beyrodt, CC BY-NC-SA 4.0, ausgenommen:
+Werkstatt-Board (bis 29.11.2026 Tech-Board), Daniel Beyrodt, CC BY-NC-SA 4.0, ausgenommen:
 
 Warn- und Gebotszeichen nach ISO 7010 (M003, M004, M011, W001, W012, W016, W017, W021, W024, W038):
 Paket @iso-safety-signs/sprite 1.0.2, MIT-Lizenz, (c) Karl Norling

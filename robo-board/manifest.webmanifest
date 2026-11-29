@@ -1,7 +1,7 @@
 {
- "name": "Robo-Board",
- "short_name": "Robo-Board",
- "description": "Robo-Board für das Robotiklabor.",
+ "name": "Tech-Lab-Board",
+ "short_name": "Tech-Lab-Board",
+ "description": "Tech-Lab-Board für das Tech Lab.",
  "lang": "de",
  "start_url": "./",
  "scope": "./",
