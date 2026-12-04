@@ -1102,7 +1102,7 @@ body.tight .tb-chip{min-height:34px;font-size:clamp(12px,1.1vw,16px)}
     <div class="seg" style="margin-top:8px"><button class="btn" id="diagMic">Mikrofon jetzt testen</button></div>
 
     <h3>Gut zu wissen</h3>
-    <p><strong>Board sperren:</strong> Das Schloss oben links neben dem Zahnrad sperrt das ganze Board mit einer PIN aus 4 Ziffern (wie beim Aufräumplan). Gesperrt lässt sich nichts mehr antippen außer dem Schloss (rot), Alarm, Treffpunkt und iPad-Verstoß (falls eingeschaltet). Timer, Fahrplan-Automatik und Mikrofon laufen weiter. Entsperren mit derselben PIN. Die PIN gilt nur in diesem Browser auf diesem Gerät und kommt nicht in den Export. PIN vergessen: im Entsperren-Fenster „PIN vergessen?“ – dann wird das Board ganz auf Anfang zurückgesetzt.</p>
+    <p><strong>Board sperren:</strong> Das Schloss oben links neben dem Zahnrad sperrt das ganze Board mit einer PIN aus 4 Ziffern (wie beim Aufräumplan). Gesperrt lässt sich nichts mehr antippen außer dem Schloss (rot), Alarm, Treffpunkt, iPad-Verstoß (falls eingeschaltet) und Vollbild. Timer, Fahrplan-Automatik und Mikrofon laufen weiter. Entsperren mit derselben PIN. Die PIN gilt nur in diesem Browser auf diesem Gerät und kommt nicht in den Export. PIN vergessen: im Entsperren-Fenster „PIN vergessen?“ – dann wird das Board ganz auf Anfang zurückgesetzt.</p>
     <p><strong>Ampel-Grenzen:</strong> Unter der Lautstärke-Anzeige stehen zwei Griffe: der gelbe legt fest, ab wann die Ampel gelb wird, der rote, ab wann sie rot wird. Zieh sie einzeln (oder tippe auf die Leiste, dann springt der nähere Griff dorthin). Die Farben der Leiste zeigen die Bereiche. Ist das Mikrofon sehr empfindlich, schieb beide weiter nach rechts; die Skala reicht seit 27.11.2026 deutlich weiter nach oben als früher.</p>
     <p><strong>Endzeit:</strong> Unter der Zeit steht immer, wann der Timer endet. Läuft er noch nicht, steht dort blasser, wann er enden würde, wenn du jetzt startest; die Uhrzeit rechnet sich laufend neu. So stellst du die Minuten passend zur Uhr ein, z. B. bis zum Klingeln.</p>
     <p><strong>Mikrofon wählen:</strong> Unter „Mikrofon“ suchst du aus, welches Eingabegerät die Lautstärke misst (z. B. das Mikrofon der Webcam statt das des Laptops). Die Wahl gilt nur auf diesem Gerät in diesem Browser und kommt nicht in den Export. Namen zeigt der Browser erst, wenn das Mikrofon einmal erlaubt ist: dafür „Mikrofone suchen“. Ist das gewählte Mikrofon nicht angeschlossen, nimmt das Board das Standard-Mikrofon.</p>
@@ -2828,14 +2828,14 @@ function bind() {
     const put = o => { try { localStorage.setItem(LK, JSON.stringify(o)); } catch (e) {} };
     const T = s => (window.tbTr && window.tbTr(s)) || s;
     // auch gesperrt bedienbar (Wunsch Daniel, 04.12.2026): Alarm, Treffpunkt, iPad-Verstoß samt ihren Vollbild-Fenstern
-    const FREE = '#btnAlarm,#btnMeet,#btnIpv,#meetView,#ipvView';
+    const FREE = '#btnAlarm,#btnMeet,#btnIpv,#meetView,#ipvView,#btnFS'; // #btnFS (Vollbild) seit 04.12.2026
     async function hash(pin) {
       const txt = 'deinTechniklehrer-board-lock|' + KEY + '|' + pin;
       try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
       catch (e) { let h = 5381; for (let i = 0; i < txt.length; i++) h = ((h << 5) + h + txt.charCodeAt(i)) | 0; return 'f' + (h >>> 0).toString(16); }
     }
     const st = document.createElement('style');
-    st.textContent = 'body.blk *{pointer-events:none!important}body.blk #btnBoardLock,body.blk #btnBoardLock *,body.blk #blkDlg,body.blk #blkDlg *,body.blk .toast,body.blk #toast,body.blk #btnAlarm,body.blk #btnAlarm *,body.blk #btnMeet,body.blk #btnMeet *,body.blk #btnIpv,body.blk #btnIpv *,body.blk #meetView,body.blk #meetView *,body.blk #ipvView,body.blk #ipvView *{pointer-events:auto!important}'
+    st.textContent = 'body.blk *{pointer-events:none!important}body.blk #btnBoardLock,body.blk #btnBoardLock *,body.blk #blkDlg,body.blk #blkDlg *,body.blk .toast,body.blk #toast,body.blk #btnAlarm,body.blk #btnAlarm *,body.blk #btnMeet,body.blk #btnMeet *,body.blk #btnIpv,body.blk #btnIpv *,body.blk #meetView,body.blk #meetView *,body.blk #ipvView,body.blk #ipvView *,body.blk #btnFS,body.blk #btnFS *{pointer-events:auto!important}'
       + '#btnBoardLock.on{background:#c62828!important;color:#fff!important;border-color:#c62828!important}#btnBoardLock:not(.on) .blk-shackle{transform:translate(4.5px,-1.5px) rotate(18deg);transform-origin:16px 10.5px}'
       + '#blkDlg{border:0;border-radius:22px;padding:22px 22px 18px;width:min(360px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.35);background:var(--tile,#fff);color:var(--ink,#111);font:inherit}'
       + '#blkDlg::backdrop{background:rgba(0,0,0,.45)}#blkDlg h2{margin:0 0 6px;font-size:22px}#blkDlg p{margin:6px 0;font-size:14px;color:var(--muted,#555);line-height:1.4}'

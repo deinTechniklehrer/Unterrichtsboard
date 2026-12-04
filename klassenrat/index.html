@@ -729,14 +729,14 @@ $('#bRestart').onclick=()=>{if(!confirm("Sitzung neu starten? Der Ablauf springt
   const put = o => { try { localStorage.setItem(LK, JSON.stringify(o)); } catch (e) {} };
   const T = s => (window.tbTr && window.tbTr(s)) || s;
   // auch gesperrt bedienbar (Wunsch Daniel, 04.12.2026): Alarm, Treffpunkt, iPad-Verstoß samt ihren Vollbild-Fenstern
-  const FREE = '#btnAlarm,#btnMeet,#btnIpv,#meetView,#ipvView';
+  const FREE = '#btnAlarm,#btnMeet,#btnIpv,#meetView,#ipvView,#btnFS'; // #btnFS (Vollbild) seit 04.12.2026
   async function hash(pin) {
     const txt = 'deinTechniklehrer-board-lock|' + KEY + '|' + pin;
     try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
     catch (e) { let h = 5381; for (let i = 0; i < txt.length; i++) h = ((h << 5) + h + txt.charCodeAt(i)) | 0; return 'f' + (h >>> 0).toString(16); }
   }
   const st = document.createElement('style');
-  st.textContent = 'body.blk *{pointer-events:none!important}body.blk #bBoardLock,body.blk #bBoardLock *,body.blk #blkDlg,body.blk #blkDlg *,body.blk .toast,body.blk #toast,body.blk #btnAlarm,body.blk #btnAlarm *,body.blk #btnMeet,body.blk #btnMeet *,body.blk #btnIpv,body.blk #btnIpv *,body.blk #meetView,body.blk #meetView *,body.blk #ipvView,body.blk #ipvView *{pointer-events:auto!important}'
+  st.textContent = 'body.blk *{pointer-events:none!important}body.blk #bBoardLock,body.blk #bBoardLock *,body.blk #blkDlg,body.blk #blkDlg *,body.blk .toast,body.blk #toast,body.blk #btnAlarm,body.blk #btnAlarm *,body.blk #btnMeet,body.blk #btnMeet *,body.blk #btnIpv,body.blk #btnIpv *,body.blk #meetView,body.blk #meetView *,body.blk #ipvView,body.blk #ipvView *,body.blk #btnFS,body.blk #btnFS *{pointer-events:auto!important}'
     + '#bBoardLock.on{background:#c62828!important;color:#fff!important;border-color:#c62828!important}#bBoardLock:not(.on) .blk-shackle{transform:translate(4.5px,-1.5px) rotate(18deg);transform-origin:16px 10.5px}'
     + '#blkDlg{border:0;border-radius:22px;padding:22px 22px 18px;width:min(360px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.35);background:var(--tile,#fff);color:var(--ink,#111);font:inherit}'
     + '#blkDlg::backdrop{background:rgba(0,0,0,.45)}#blkDlg h2{margin:0 0 6px;font-size:22px}#blkDlg p{margin:6px 0;font-size:14px;color:var(--muted,#555);line-height:1.4}'
