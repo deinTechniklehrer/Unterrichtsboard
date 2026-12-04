@@ -891,7 +891,7 @@ dialog::backdrop{background:rgba(5,10,18,.5)}
     <p><strong>Board sperren:</strong> Das Schloss oben links neben dem Zahnrad sperrt das ganze Board mit einer PIN aus 4 Ziffern (wie beim Aufräumplan). Gesperrt lässt sich nichts mehr antippen außer dem Schloss (rot), Alarm, Treffpunkt und iPad-Verstoß (falls eingeschaltet). Timer, Fahrplan-Automatik und Mikrofon laufen weiter. Entsperren mit derselben PIN. Die PIN gilt nur in diesem Browser auf diesem Gerät und kommt nicht in den Export. PIN vergessen: im Entsperren-Fenster „PIN vergessen?“ – dann wird das Board ganz auf Anfang zurückgesetzt.</p>
     <p><strong>Ampel-Grenzen:</strong> Unter der Lautstärke-Anzeige stehen zwei Griffe: der gelbe legt fest, ab wann die Ampel gelb wird, der rote, ab wann sie rot wird. Zieh sie einzeln (oder tippe auf die Leiste, dann springt der nähere Griff dorthin). Die Farben der Leiste zeigen die Bereiche. Ist das Mikrofon sehr empfindlich, schieb beide weiter nach rechts; die Skala reicht seit 27.11.2026 deutlich weiter nach oben als früher.</p>
     <p><strong>Endzeit:</strong> Unter der Zeit steht immer, wann der Timer endet. Läuft er noch nicht, steht dort blasser, wann er enden würde, wenn du jetzt startest; die Uhrzeit rechnet sich laufend neu. So stellst du die Minuten passend zur Uhr ein, z. B. bis zum Klingeln.</p>
-    <p><strong>Stunde neu starten:</strong> Der Kreispfeil oben rechts neben dem Zahnrad fragt nach und setzt dann den Fahrplan auf die erste Phase und den Timer zurück; das Board lädt neu (holt dabei auch eine neue Fassung). Einstellungen und Inhalte der Kacheln bleiben.</p>
+    <p><strong>Stunde neu starten:</strong> Der Kreispfeil oben rechts neben dem Zahnrad fragt nach und setzt dann den Fahrplan auf die erste Phase und den Timer zurück; außerdem werden Aufgaben und das Bild im Input geleert; das Board lädt neu (holt dabei auch eine neue Fassung). Einstellungen bleiben.</p>
     <p><strong>Mikrofon wählen:</strong> Unter „Mikrofon“ suchst du aus, welches Eingabegerät die Lautstärke misst (z. B. das Mikrofon der Webcam statt das des Laptops). Die Wahl gilt nur auf diesem Gerät in diesem Browser und kommt nicht in den Export. Namen zeigt der Browser erst, wenn das Mikrofon einmal erlaubt ist: dafür „Mikrofone suchen“. Ist das gewählte Mikrofon nicht angeschlossen, nimmt das Board das Standard-Mikrofon.</p>
     <p><strong>Wie eine App:</strong> In Safari auf „Teilen“ → „Zum Home-Bildschirm“ tippen (Android/Chrome: „App installieren“). Dann startet das Board mit eigenem Symbol ohne Browserleiste und funktioniert nach dem ersten Öffnen auch ohne Internet.</p>
     <p><strong>Raster:</strong> Im Querformat liegen die Kacheln in 6 Spalten. Kleine Anzeigen (Sozialform, Lautstärke, iPad, KI, Arbeitsort) sind 1 Spalte breit, der Stundenfahrplan 1 × 1 (ab 5 Phasen 1 × 2), Timer und Aufgabe 2 Spalten. Den Timer kannst du oben in den Einstellungen auf 2 × 2, 2 × 1, 1 × 2 oder 1 × 1 stellen. Ist das Board so voll, dass die Zeilen niedriger als 200 px würden, wird er automatisch kleiner (2 × 2 → 2 × 1 → 1 × 1, 1 × 2 → 1 × 1). Blendest du Kacheln aus, wird die Aufgabe 3 Spalten breit.</p>
@@ -2493,10 +2493,15 @@ function bind() {
   /* Stunde neu starten (seit 26.11.2026, wie in Tech/Robo/Küche/Textil): Fahrplan auf Phase 1, Timer zurück, neu laden.
      Einstellungen und Inhalte der Kacheln bleiben. */
   $('#btnRestart').addEventListener('click', () => {
-    if (!confirm("Stunde neu starten? Der Fahrplan springt auf die erste Phase, der Timer wird zurückgesetzt und das Board lädt neu. Einstellungen und Inhalte der Kacheln bleiben.")) return;
+    if (!confirm("Stunde neu starten? Der Fahrplan springt auf die erste Phase, der Timer wird zurückgesetzt, Aufgaben und das Bild im Input werden geleert und das Board lädt neu. Einstellungen bleiben.")) return;
     const m = Math.max(1, (S.plan[0] || {}).min || 5);
     S.planCur = 0;
     S.timer = Object.assign({}, S.timer, { duration: m * 60, remaining: m * 60, endAt: null });
+    // seit 04.12.2026 (Wunsch Daniel): Inhalte der Stunde leeren – Aufgaben (auch je Phase), Tinkercad-Code, Allergene heute, Bild im Input
+    S.aufgabe = ''; (S.plan || []).forEach(p => { if (p && p.task) p.task = ''; });
+    if (typeof S.tinker === 'string') S.tinker = '';
+    if (Array.isArray(S.allerg)) S.allerg = [];
+    try { if (typeof IMGKEY !== 'undefined') { sessionStorage.removeItem(IMGKEY); sessionStorage.removeItem(IMGKEY + '.unterschrift'); } } catch (e) {}
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
     location.reload();
   });
@@ -2749,7 +2754,7 @@ const D = {
   "Öffnet ein kurzes Formular in einem neuen Tab (Anbieter Tally, etwa 2 Minuten). Bitte keine Namen von Schüler:innen oder Kolleg:innen eintragen.": ["Opens a short form in a new tab (provider: Tally, about 2 minutes, in German). Please do not enter names of students or colleagues.", "Ouvre un court formulaire dans un nouvel onglet (fournisseur : Tally, environ 2 minutes, en allemand). Merci de ne pas indiquer de noms d’élèves ou de collègues."],
   "Feedback geben": ["Give feedback", "Donner un avis"],
   "Stunde neu starten": ["Restart lesson", "Recommencer le cours"],
-  "Stunde neu starten? Der Fahrplan springt auf die erste Phase, der Timer wird zurückgesetzt und das Board lädt neu. Einstellungen und Inhalte der Kacheln bleiben.": ["Restart the lesson? The plan jumps to the first phase, the timer is reset and the board reloads. Settings and tile contents stay.", "Recommencer le cours ? Le plan revient à la première phase, le minuteur est remis à zéro et le tableau se recharge. Les réglages et le contenu des tuiles restent."],
+  "Stunde neu starten? Der Fahrplan springt auf die erste Phase, der Timer wird zurückgesetzt, Aufgaben und das Bild im Input werden geleert und das Board lädt neu. Einstellungen bleiben.": ["Restart the lesson? The plan jumps to the first phase, the timer is reset, tasks and the input image are cleared and the board reloads. Settings stay.", "Recommencer le cours ? Le plan revient à la première phase, le minuteur est remis à zéro, les tâches et l’image de l’entrée sont effacées et le tableau se recharge. Les réglages restent."],
   "Eingabegerät für die Lautstärke": ["Input device for the volume meter", "Entrée audio pour le volume"],
   "Standard des Geräts": ["Device default", "Par défaut"],
   "Mikrofone suchen": ["Find microphones", "Chercher les micros"],
@@ -3039,7 +3044,7 @@ const ES = {
   "Öffnet ein kurzes Formular in einem neuen Tab (Anbieter Tally, etwa 2 Minuten). Bitte keine Namen von Schüler:innen oder Kolleg:innen eintragen.": "Abre un formulario breve en una pestaña nueva (proveedor: Tally, unos 2 minutos, en alemán). Por favor, no escribas nombres de alumnos ni de colegas.",
   "Feedback geben": "Dar opinión",
   "Stunde neu starten": "Reiniciar la clase",
-  "Stunde neu starten? Der Fahrplan springt auf die erste Phase, der Timer wird zurückgesetzt und das Board lädt neu. Einstellungen und Inhalte der Kacheln bleiben.": "¿Reiniciar la clase? El plan vuelve a la primera fase, el temporizador se reinicia y el tablero se recarga. Se mantienen los ajustes y el contenido de las fichas.",
+  "Stunde neu starten? Der Fahrplan springt auf die erste Phase, der Timer wird zurückgesetzt, Aufgaben und das Bild im Input werden geleert und das Board lädt neu. Einstellungen bleiben.": "¿Reiniciar la clase? El plan vuelve a la primera fase, el temporizador se reinicia, se borran las tareas y la imagen de la entrada y el tablero se recarga. Los ajustes se mantienen.",
   "Eingabegerät für die Lautstärke": "Dispositivo de entrada para el volumen",
   "Standard des Geräts": "Predeterminado del dispositivo",
   "Mikrofone suchen": "Buscar micrófonos",
