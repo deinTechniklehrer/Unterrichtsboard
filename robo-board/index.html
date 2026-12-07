@@ -488,6 +488,8 @@ body.clean .micon .a-mic{display:none}
 
 /* ---------- Fußzeile ---------- */
 footer{flex:none; text-align:center; font-size:11px; color:var(--muted); padding:0 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+/* seit 07.12.2026 (KI-Hinweis): schmal darf die Fußzeile umbrechen, damit Lizenz, Impressum und Datenschutz sichtbar bleiben */
+@media (max-width:1000px){ footer{white-space:normal; text-overflow:clip; line-height:1.35; padding:2px 8px 4px; text-wrap:balance} }
 footer a{color:inherit}
 
 /* ---------- Einstellungen ---------- */
@@ -1019,7 +1021,7 @@ body.tight .tb-chip{min-height:34px;font-size:clamp(12px,1.1vw,16px)}
     <div class="empty" id="empty" hidden>Alle Kacheln sind ausgeblendet.<br>Öffne die Einstellungen (Zahnrad oben rechts).</div>
   </main>
 
-  <footer>Tech-Lab-Board · Daniel Beyrodt · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/datenschutz/" target="_blank" rel="noopener">Datenschutz</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/technik/" target="_blank" rel="noopener">Übersicht für Lehrkräfte</a></footer>
+  <footer>Tech-Lab-Board · Daniel Beyrodt · <span class="ki-note">Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt</span> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/datenschutz/" target="_blank" rel="noopener">Datenschutz</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/technik/" target="_blank" rel="noopener">Übersicht für Lehrkräfte</a></footer>
 </div>
 
 <div id="meetView" class="meetv" hidden role="dialog" aria-modal="true" aria-label="Treffpunkt">
@@ -3570,6 +3572,7 @@ setInterval(clock, 1000);
 const LKEY = 'roboboard.lang';
 const LANGS = ['de', 'en', 'fr', 'es'];
 const D = {
+  "Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt": ["Created with the help of AI, checked by Daniel Beyrodt", "Créé avec l’aide de l’IA, vérifié par Daniel Beyrodt"],
   "Board sperren": ["Lock board", "Verrouiller le tableau"],
   "Board entsperren": ["Unlock board", "Déverrouiller le tableau"],
   "Gesperrt reagieren auf dem Board nur noch das Schloss oben, Alarm, Treffpunkt und iPad-Verstoß. Timer und Fahrplan laufen weiter. Zum Entsperren brauchst du dieselbe PIN.": ["When locked, only the lock at the top, alarm, meeting point and iPad violation respond. Timer and plan keep running. You need the same PIN to unlock.", "Une fois verrouillé, seuls le cadenas en haut, l’alarme, le point de rencontre et l’infraction iPad réagissent. Le minuteur et le plan continuent. Il faut le même code pour déverrouiller."],
@@ -4017,6 +4020,7 @@ const D = {
   'Den aktuellen Stand durch die Datei ersetzen?': ['Replace the current state with the file?', 'Remplacer l’état actuel par le fichier ?']
 };
 const ES = {
+  "Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt": "Creado con ayuda de IA, revisado por Daniel Beyrodt",
   "Board sperren": "Bloquear el tablero",
   "Board entsperren": "Desbloquear el tablero",
   "Gesperrt reagieren auf dem Board nur noch das Schloss oben, Alarm, Treffpunkt und iPad-Verstoß. Timer und Fahrplan laufen weiter. Zum Entsperren brauchst du dieselbe PIN.": "Bloqueado, solo responden el candado de arriba, la alarma, el punto de encuentro y la infracción del iPad. El temporizador y el plan siguen. Para desbloquear necesitas el mismo PIN.",

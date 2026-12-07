@@ -279,7 +279,7 @@ body.alarm{animation:krPulse 1s ease-in-out infinite}
   <div class="tile col n" data-k="na" data-card="na"><h2>Was müssen wir beim nächsten Mal thematisieren?</h2><div class="add"><input aria-label="Thema fürs nächste Mal" placeholder="Thema fürs nächste Mal …" enterkeyhint="done"><button aria-label="Hinzufügen">+</button></div><div class="list"></div></div>
 </section>
 <p class="note-priv">Alles bleibt nur in diesem Browser. Das Board läuft oft über den Beamer: Schreibt Konflikte sachlich und ohne Namen auf.</p>
-<footer>Klassenrat Dashboard · Daniel Beyrodt · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/ueber-mich/" target="_blank" rel="noopener">Über mich</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/datenschutz/" target="_blank" rel="noopener">Datenschutz</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/" target="_blank" rel="noopener">Übersicht für Lehrkräfte</a></footer>
+<footer>Klassenrat Dashboard · Daniel Beyrodt · <span class="ki-note">Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt</span> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/ueber-mich/" target="_blank" rel="noopener">Über mich</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/impressum/" target="_blank" rel="noopener">Impressum</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/datenschutz/" target="_blank" rel="noopener">Datenschutz</a> · <a href="https://deintechniklehrer.github.io/Lernplattformen/" target="_blank" rel="noopener">Übersicht für Lehrkräfte</a></footer>
 </div>
 <dialog id="dView">
   <div class="dlg">
@@ -919,6 +919,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWo
 const LKEY = 'klassenrat.lang';
 const LANGS = ['de', 'en', 'fr', 'es'];
 const D = {
+  "Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt": ["Created with the help of AI, checked by Daniel Beyrodt", "Créé avec l’aide de l’IA, vérifié par Daniel Beyrodt"],
   "Board sperren": ["Lock board", "Verrouiller le tableau"],
   "Board entsperren": ["Unlock board", "Déverrouiller le tableau"],
   "Gesperrt lässt sich auf dem Board nichts mehr antippen, nur das Schloss oben. Timer und Fahrplan laufen weiter. Zum Entsperren brauchst du dieselbe PIN.": ["When locked, nothing on the board responds to taps except the lock at the top. Timer and plan keep running. You need the same PIN to unlock.", "Une fois verrouillé, plus rien ne réagit sur le tableau, sauf le cadenas en haut. Le minuteur et le plan continuent. Il faut le même code pour déverrouiller."],
@@ -1136,6 +1137,7 @@ const D = {
   'Die Liste der Regelwache und die Stimmen der Reflexion werden geleert. Speichere die PDFs vorher.': ['The rule keeper’s list and the reflection votes will be cleared. Save the PDFs first.', 'La liste du gardien des règles et les voix de la réflexion seront vidées. Enregistre d’abord les PDF.']
 };
 const ES = {
+  "Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt": "Creado con ayuda de IA, revisado por Daniel Beyrodt",
   "Board sperren": "Bloquear el tablero",
   "Board entsperren": "Desbloquear el tablero",
   "Gesperrt lässt sich auf dem Board nichts mehr antippen, nur das Schloss oben. Timer und Fahrplan laufen weiter. Zum Entsperren brauchst du dieselbe PIN.": "Bloqueado, nada en el tablero responde, salvo el candado de arriba. El temporizador y el plan siguen. Para desbloquear necesitas el mismo PIN.",
