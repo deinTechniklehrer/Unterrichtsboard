@@ -160,6 +160,8 @@ body.clean .hint{display:none}
 .t-digits.long{font-size:17cqmin}
 .t-end{font-size:max(12px,6cqmin); font-weight:700; color:var(--muted); margin-top:1.2cqmin; font-variant-numeric:tabular-nums; min-height:1.2em}
 .t-end.prev{opacity:.65; font-weight:600}
+/* Kleiner Timer (z. B. Küchen-Board quer): Endzeit passt nicht mehr in den Ring */
+@container (max-height:170px){ .t-end{display:none} }
 .t-state{font-size:max(11px,5.5cqmin); font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:2cqmin}
 .tile.warn .t-prog{stroke:var(--warn)}
 .tile.crit .t-prog{stroke:var(--no)}
