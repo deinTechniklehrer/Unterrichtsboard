@@ -265,6 +265,20 @@ body.clean .ov-edit{display:none}
 .rcard[data-l="0"]{--c:var(--ok)} .rcard[data-l="1"]{--c:var(--warn)} .rcard[data-l="2"]{--c:var(--no)}
 .ov-cards.picked .rcard{opacity:.35}
 .ov-cards.picked .rcard.pick{opacity:1; transform:scale(1.02); box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 35%,transparent)}
+/* Reflexion iPad-Arbeit: Antippen zählt mit wie beim offenen Arbeiten (Wunsch Daniel, 10.12.2026) */
+.rcard{position:relative; overflow:hidden}
+.rcard:active{filter:brightness(.97)}
+.rcnt{position:absolute; top:4cqh; right:5cqw; min-width:min(15cqh,22cqw); height:min(15cqh,22cqw); padding:0 2.5cqw; border-radius:999px; background:var(--c); color:#fff;
+  display:grid; place-items:center; font-weight:900; font-size:min(9cqh,13cqw); font-variant-numeric:tabular-nums; transition:transform .15s}
+.rcard.bump .rcnt{transform:scale(1.25)}
+.rcard.zero .rcnt{opacity:.6}
+.rminus{position:absolute; right:5cqw; bottom:4cqh; width:max(34px,min(11cqh,18cqw)); height:max(30px,min(9cqh,15cqw)); border-radius:999px; border:2px solid var(--c);
+  background:var(--tile); color:var(--c); font-weight:900; font-size:max(16px,min(6cqh,10cqw)); display:grid; place-items:center; padding:0; line-height:1; cursor:pointer}
+body.clean .rminus{display:none}
+.overlay.editing .rcnt,.overlay.editing .rminus{display:none}
+.rrank{display:none; position:absolute; left:6cqw; top:4cqh; font-weight:900; color:var(--c); font-size:min(10cqh,14cqw)}
+.ov-cards.evaluated .rrank{display:block}
+.ov-cards.evaluated .rcard.zero{opacity:.45}
 .rin{width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3cqh; padding:4cqh 5cqw; text-align:center}
 .rface{height:min(38cqh,60cqw); aspect-ratio:1; flex:none; color:var(--c)}
 .rnum{font-size:min(7cqh,8cqw); font-weight:900; color:var(--c); line-height:1}
@@ -1112,7 +1126,7 @@ body.tight .tb-chip{min-height:34px;font-size:clamp(12px,1.1vw,16px)}
     <p><strong>iPad:</strong> Zwei Angaben, für alle sichtbar. Nutzung: erlaubt oder nicht erlaubt. Wo liegt das iPad: geöffnet auf dem Tisch, zugeklappt auf dem Tisch oder in der Schultasche. Beim Umschalten der Nutzung schlägt das Board eine passende Lage vor, du kannst sie danach ändern.</p>
     <p><strong>Datenschutz:</strong> Das Board speichert alles nur in diesem Browser. Das Mikrofon für die Lautstärkeampel wird nur im Browser ausgewertet, nichts wird aufgenommen oder übertragen. Mehr dazu in der <a href="https://deintechniklehrer.github.io/Lernplattformen/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>; Anbieter siehe <a href="https://deintechniklehrer.github.io/Lernplattformen/impressum/" target="_blank" rel="noopener">Impressum</a>.</p>
     <p><strong>Input:</strong> Der Bild-Knopf oben öffnet die Bildauswahl deines Geräts. Das gewählte Bild erscheint bildschirmfüllend, zum Beispiel ein Arbeitsblatt, ein Foto oder ein Tafelbild. Antippen schließt es wieder. Das Bild bleibt für diese Sitzung erhalten, so kannst du die Stunde im Browser vorbereiten: Ein grüner Punkt am Knopf zeigt, dass ein Bild bereitliegt, ein Tippen zeigt es wieder. Über „Anderes Bild“ und „Bild entfernen“ tauschst oder löschst du es. Im Feld „Bildunterschrift“ unten schreibst du einen Satz dazu, er steht groß unter dem Bild. Ein neues Bild beginnt ohne Unterschrift. Der Vollbild-Knopf neben dem Schließen-Kreuz schaltet auch im Bildfenster auf Vollbild, auch in „Nur Anzeige“. <strong>Achtung:</strong> Das Bild geht verloren, wenn du den Browser oder Tab schließt, und es wird beim Exportieren nicht mitgespeichert.</p>
-    <p><strong>Reflexion:</strong> Der Sprechblasen-Knopf oben öffnet die Reflexion am Stundenende im Vollbild. Die Klasse schätzt sich ein, du kannst die gewählte Karte antippen. Mit „Text anpassen“ änderst du Frage und Stufen. Im Reiter „Flow“ setzt jede:r einen Punkt ins Flow-Diagramm (Können gegen Anforderung): grün = Flow, rot = Überforderung, blau = Langeweile. In den Reitern „Offenes Arbeiten“ und „Aufräumen“ stehen je sechs Aussagen, klar abgestuft: zwei gute (grün), zwei mittlere (gelb/orange), zwei schlechte (rot). Jedes Antippen zählt eins hoch, „−“ korrigiert, „Auswerten“ sortiert die Aussagen nach Anzahl.</p>
+    <p><strong>Reflexion:</strong> Der Sprechblasen-Knopf oben öffnet die Reflexion am Stundenende im Vollbild. Die Klasse schätzt sich ein: Jede:r kommt einmal nach vorn und tippt die passende Karte an, das Board zählt mit (wie beim offenen Arbeiten). „−“ nimmt eine Stimme zurück, „Auswerten“ sortiert nach Stimmen, „Zurücksetzen“ setzt alle Zählungen auf 0. Mit „Text anpassen“ änderst du Frage und Stufen. Im Reiter „Flow“ setzt jede:r einen Punkt ins Flow-Diagramm (Können gegen Anforderung): grün = Flow, rot = Überforderung, blau = Langeweile. In den Reitern „Offenes Arbeiten“ und „Aufräumen“ stehen je sechs Aussagen, klar abgestuft: zwei gute (grün), zwei mittlere (gelb/orange), zwei schlechte (rot). Jedes Antippen zählt eins hoch, „−“ korrigiert, „Auswerten“ sortiert die Aussagen nach Anzahl.</p>
     <p><strong>Sozialform:</strong> Neben Einzel, Partner, Gruppe und Plenum gibt es „max. 2 SuS“ (allein oder zu zweit), „max. 3 SuS“ (allein, zu zweit oder zu dritt), Stationenarbeit und Freie Form (Sozialform frei wählbar). Gestrichelte Figuren heißen: kann dazukommen, muss aber nicht.</p>
     <p><strong>Arbeitsort:</strong> Zeigt, ob die Klasse auch außerhalb des Klassenraums arbeiten darf.</p>
     <p><strong>KI-Nutzung:</strong> Neben „Keine KI“ und „KI erlaubt“ kannst du die Stufe aus dem AI Badge zeigen: Level 1 (Prompt Trainee), Level 2 (Prompt Engineer) oder Level 3 (AI Architect).</p>
@@ -1194,6 +1208,7 @@ body.tight .tb-chip{min-height:34px;font-size:clamp(12px,1.1vw,16px)}
     <div class="ov-q" id="rfQ" data-edit="q"></div>
     <div class="ov-cards" id="rfCards"></div>
     <div class="ov-foot" id="rfFoot" data-edit="foot"></div>
+    <div class="oc-foot"><span class="oc-total" id="rfTotal">0 Stimmen</span><span class="sp"></span><button class="btn danger" id="rfReset">Zurücksetzen</button><button class="btn primary" id="rfEval">Auswerten</button></div>
   </div>
   <div class="ov-pane" id="rfPaneOffen" hidden>
     <div class="ov-q" id="ofQ" data-edit="oq"></div>
@@ -2146,7 +2161,8 @@ function cleanReflex() {
     items: d.items.map((it, i) => ({
       t: r.items && r.items[i] && typeof r.items[i].t === 'string' ? r.items[i].t : it.t,
       d: r.items && r.items[i] && typeof r.items[i].d === 'string' ? r.items[i].d : it.d
-    }))
+    })),
+    counts: d.items.map((_, i) => (Array.isArray(r.counts) && Number.isFinite(+r.counts[i])) ? Math.max(0, Math.min(999, Math.round(+r.counts[i]))) : 0)
   };
 }
 function renderReflex() {
@@ -2156,8 +2172,28 @@ function renderReflex() {
   $('#rfCards').innerHTML = S.reflex.items.map((it, i) => `
     <div class="rcard" data-l="${i}" role="button" aria-label="${esc(it.t)}"><div class="rin">${FACES[i]}
       <div class="rtx"><div class="rt" data-edit="${i}.t">${esc(it.t)}</div><div class="rd" data-edit="${i}.d">${esc(it.d)}</div></div>
-    </div></div>`).join('');
+    </div><span class="rrank"></span><span class="rcnt">0</span><button class="rminus" data-rminus="${i}" aria-label="Eins weniger" title="Eins weniger">−</button></div>`).join('');
   $('#rfCards').classList.remove('picked');
+  rfEvaluated = false; updateReflex1(false);
+}
+let rfEvaluated = false;
+function updateReflex1(animate) {
+  const c = S.reflex.counts || [], total = c.reduce((a, b) => a + b, 0);
+  const cards = $$('#rfCards .rcard');
+  const before = animate ? cards.map(el => el.getBoundingClientRect()) : null;
+  cards.forEach(el => { const i = +el.dataset.l; el.querySelector('.rcnt').textContent = c[i] || 0; el.classList.toggle('zero', !c[i]); });
+  $('#rfTotal').textContent = total + (total === 1 ? ' Stimme' : ' Stimmen');
+  $('#rfEval').textContent = rfEvaluated ? 'Unsortiert' : 'Auswerten';
+  $('#rfCards').classList.toggle('evaluated', rfEvaluated);
+  const order = cards.map((el, k) => k);
+  if (rfEvaluated) order.sort((a, b) => (c[b] || 0) - (c[a] || 0) || a - b);
+  order.forEach((k, pos) => { cards[k].style.order = pos; cards[k].querySelector('.rrank').textContent = rfEvaluated ? (pos + 1) + '.' : ''; });
+  if (animate) cards.forEach((el, k) => {
+    const a = before[k], b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+    if (!dx && !dy) return;
+    el.style.transition = 'none'; el.style.transform = `translate(${dx}px,${dy}px)`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; el.style.transform = ''; }));
+  });
 }
 // Reflexion „Offenes Arbeiten“ (und „Aufräumen“): 6 Aussagen, abgestuft von gut (grün) über mittel bis schlecht (rot), Antippen zählt mit
 const OF_COLORS = ['#15803d', '#4f9a1f', '#c99700', '#e07b0a', '#d6481f', '#b91c1c'];
@@ -2650,11 +2686,17 @@ function bind() {
   $('#rfEdit').addEventListener('click', () => setReflexEdit(!$('#reflex').classList.contains('editing')));
   $('#rfCards').addEventListener('click', e => {
     if ($('#reflex').classList.contains('editing')) return;
+    const m = e.target.closest('[data-rminus]');
+    if (m) { const i = +m.dataset.rminus; if (S.reflex.counts[i] > 0) S.reflex.counts[i]--; save(); updateReflex1(rfEvaluated); return; }
     const c = e.target.closest('.rcard'); if (!c) return;
-    const was = c.classList.contains('pick');
-    $$('#rfCards .rcard').forEach(x => x.classList.remove('pick'));
-    if (!was) c.classList.add('pick');
-    $('#rfCards').classList.toggle('picked', !was);
+    const i = +c.dataset.l; S.reflex.counts[i] = Math.min(999, (S.reflex.counts[i] || 0) + 1); save();
+    c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 160);
+    updateReflex1(rfEvaluated);
+  });
+  $('#rfEval').addEventListener('click', () => { rfEvaluated = !rfEvaluated; updateReflex1(true); });
+  $('#rfReset').addEventListener('click', () => {
+    if (!confirm('Alle Zählungen auf 0 setzen?')) return;
+    S.reflex.counts = S.reflex.counts.map(() => 0); rfEvaluated = false; save(); updateReflex1(true);
   });
   $('#reflex').addEventListener('input', e => {
     const el = e.target.closest('[data-edit]'); if (!el) return;
