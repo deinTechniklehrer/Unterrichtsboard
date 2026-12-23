@@ -160,6 +160,28 @@ h2 .ric{width:22px;height:22px;vertical-align:-6px;margin-right:4px}
 .rfov .vb{min-width:clamp(78px,10vw,120px);min-height:clamp(56px,8vh,80px)}
 .rfov .vb b{font-size:clamp(22px,3vw,34px)}.rfov .vb span{font-size:clamp(13px,1.5vw,17px)}
 .rfov .vrs{min-height:clamp(56px,8vh,80px);min-width:52px}
+/* Reiter „Unterricht“ in der Reflexion (Wunsch Daniel, 23.12.2026) */
+.rfov-head .hb[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.un{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,16px)}
+.un[hidden],.rfov-body[hidden]{display:none}
+.un-q{flex:none;text-align:center;font-weight:850;line-height:1.1;font-size:clamp(22px,min(5vw,6vh),60px)}
+.un-sub{flex:none;text-align:center;color:var(--muted);font-weight:700;font-size:clamp(14px,min(2.6vw,2.8vh),26px)}
+.un-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);grid-auto-flow:column;gap:clamp(8px,1.2vw,16px)}
+@media (max-aspect-ratio:1/1){.un-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);grid-auto-flow:row}}
+.uc{position:relative;container-type:size;min-width:0;min-height:0;border-radius:18px;border:4px solid var(--c);background:color-mix(in srgb,var(--c) 13%,var(--tile));cursor:pointer;overflow:hidden}
+.uin{position:absolute;inset:0;display:flex;flex-direction:column;padding:6cqh calc(min(36cqh,26cqw) + 9cqw) 7cqh 6cqw}
+.uc .utag{flex:none;font-weight:800;line-height:1.15;color:var(--c);font-size:clamp(11px,min(9cqh,5cqw),22px);margin-bottom:3cqh}
+:root[data-theme="dark"] .uc .utag,:root[data-theme="dark"] .uc .upct{color:color-mix(in srgb,var(--c) 45%,#fff)}
+.uc .utx{flex:1;min-height:0;overflow:hidden;font-weight:800;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
+.uc .ucnt{position:absolute;top:5cqh;right:5cqw;min-width:min(36cqh,26cqw);height:min(36cqh,26cqw);border-radius:999px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:min(24cqh,17cqw);font-variant-numeric:tabular-nums}
+.uc .umin{position:absolute;right:5cqw;bottom:6cqh;width:max(34px,min(26cqh,18cqw));height:max(30px,min(22cqh,15cqw));border-radius:999px;border:2px solid var(--c);background:var(--tile);color:var(--c);font-weight:900;font-size:max(16px,min(14cqh,10cqw));display:grid;place-items:center;padding:0;line-height:1}
+.uc .upct{display:none;font-weight:900;color:var(--c);font-size:min(16cqh,10cqw);line-height:1.2}
+.uc .ubar{display:none;position:absolute;left:0;bottom:0;height:max(6px,5cqh);width:var(--p,0%);background:var(--c)}
+.un-grid.ev .upct,.un-grid.ev .ubar{display:block}
+.un-foot{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.un-foot .ut{font-weight:800;color:var(--muted);font-size:clamp(13px,2.2vh,22px);margin-right:.6em}.un-foot .ut b{color:var(--ink)}
+body.clean .umin,body.clean #unReset{display:none}
+@media (max-width:640px){.rfov-head .tag{font-size:0}.rfov-head .hb{padding:0 9px;font-size:14px}}
 .rfov .rfh{font-size:clamp(15px,1.8vw,19px);margin-top:18px}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
 .amp{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
@@ -318,6 +340,7 @@ body.alarm{animation:krPulse 1s ease-in-out infinite}
     <p><strong>Mikrofon wählen:</strong> Unter „Mikrofon“ suchst du aus, welches Eingabegerät die Lautstärke misst (z. B. das Mikrofon der Webcam statt das des Laptops). Die Wahl gilt nur auf diesem Gerät in diesem Browser und kommt nicht in den Export. Namen zeigt der Browser erst, wenn das Mikrofon einmal erlaubt ist: dafür „Mikrofone suchen“. Ist das gewählte Mikrofon nicht angeschlossen, nimmt das Board das Standard-Mikrofon.</p>
     <p><strong>Nur Anzeige:</strong> Das Auge oben blendet alle Knöpfe aus, damit über den Beamer nichts versehentlich geändert wird. Ort und Größe der Kacheln bleiben gleich.</p>
     <p><strong>Ablauf und Reflexion:</strong> Antippen einer Phase schiebt die Markierung weiter. Die Reflexion ist immer der letzte Schritt und öffnet sich groß.</p>
+    <p><strong>Reflexion Unterricht:</strong> Im Reiter „Unterricht“ gibt die Klasse der Lehrkraft eine Rückmeldung zum Unterricht. Jede:r tippt zu beiden Themen eine Karte an, „Auswerten“ zeigt die Anteile in Prozent. Namen werden nicht erfasst. Die Zahlen stehen nicht im Protokoll, „Neue Sitzung“ leert sie.</p>
     <p><strong>Ämter auslosen:</strong> Trag die Namen der Klasse einmal ein. Wer fehlt, tippst du an. Das Board zieht vier Namen in Reihenfolge, die vier wählen nacheinander ihr Amt.</p>
     <p><strong>Regelwache:</strong> Das Schild oben zeigt 1. und 2. Verwarnung oder den Ausschluss von der Sitzung groß. Eingetragene Verstöße kommen in die PDF.</p>
     <p><strong>Protokoll:</strong> „Protokoll als PDF“ speichert die Sitzung. Mit „PDF laden“ holst du sie zurück, z. B. für die nächste Sitzung oder auf einem anderen Gerät.</p>
@@ -327,8 +350,14 @@ body.alarm{animation:krPulse 1s ease-in-out infinite}
   </div>
 </dialog>
 <div class="rfov" id="rfView" role="dialog" aria-modal="true" aria-label="Reflexion" hidden>
-  <div class="rfov-head"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5A8.5 8.5 0 1 1 21 12z"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.2 2.4c-.6.2-.8.6-.8 1.2v.4M12 16.6v.1"/></svg>Reflexion</span><span class="sp"></span><button class="hb" id="rfClose">Schließen</button></div>
-  <div class="rfov-body">
+  <div class="rfov-head"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5A8.5 8.5 0 1 1 21 12z"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.2 2.4c-.6.2-.8.6-.8 1.2v.4M12 16.6v.1"/></svg>Reflexion</span><button class="hb" id="rfTabK" aria-pressed="true">Klassenrat</button><button class="hb" id="rfTabU" aria-pressed="false">Unterricht</button><span class="sp"></span><button class="hb" id="rfClose">Schließen</button></div>
+  <div class="un" id="rfUn" hidden>
+    <div class="un-q">Wie war der Unterricht heute für dich?</div>
+    <div class="un-sub">Tippe zu beiden Themen je eine Karte an.</div>
+    <div class="un-grid" id="unCards"></div>
+    <div class="un-foot"><span class="ut" id="unT0"></span><span class="ut" id="unT1"></span><span class="sp"></span><button class="hb" id="unReset">Zurücksetzen</button><button class="hb pri" id="unEval">Auswerten</button></div>
+  </div>
+  <div class="rfov-body" id="rfKr">
     <div id="rfList"></div>
     <h3 class="rfh">Geklärt und beschlossen</h3>
     <div id="rfDone"></div>
@@ -382,7 +411,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const PH0=[['Eröffnung','Vorsitz begrüßt, Regeln, Ämter',2],['Rückblick','Letztes Protokoll: Was wurde umgesetzt?',5],['Themen','Besprechen und beschließen',25],['Abschluss','Beschlüsse vorlesen, nächste Sitzung',3]];
 const defPh=()=>PH0.map(p=>({n:p[0],d:p[1],m:p[2]}));
 const defRq=()=>[{id:'r1',t:'Wie lief unser Klassenrat insgesamt?'},{id:'r2',t:'Durften alle ausreden und wurden alle gehört?'},{id:'r3',t:'Haben wir uns an die Regeln gehalten?'}];
-const blank=()=>({klasse:'',datum:today(),nr:1,vorsitz:'',protokoll:'',zeitwache:'',regelwache:'',an:[],ge:[],na:[],verw:[],rv:{},draw:[],absent:[]});
+const blank=()=>({klasse:'',datum:today(),nr:1,vorsitz:'',protokoll:'',zeitwache:'',regelwache:'',an:[],ge:[],na:[],verw:[],rv:{},un:[0,0,0,0,0,0],draw:[],absent:[]});
 let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 S=Object.assign({theme:'light',phase:-1,dirty:false},blank(),S||{});
 S.show=Object.assign({ablauf:true,zeit:true,meta:true,an:true,ge:true,na:true,refl:true,ampel:true},S.show||{});
@@ -477,9 +506,9 @@ function paintSteps(){const h=$('#steps');h.textContent='';S.ph.forEach((p,i)=>{
  if(S.show.refl){const b=document.createElement('button');b.className='step rstep'+(S.phase==='r'?' on':'');b.title='Reflexion groß zeigen';b.insertAdjacentHTML('afterbegin',RICO);const tx=document.createElement('span');tx.append('Reflexion');const sm=document.createElement('small');sm.textContent='Wie lief es?';tx.append(sm);b.append(tx);
   b.onclick=()=>{S.phase='r';save();paintSteps();openRefl()};h.append(b)}}
 const RICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5A8.5 8.5 0 1 1 21 12z"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.2 2.4c-.6.2-.8.6-.8 1.2v.4M12 16.6v.1"/></svg>';
-function openRefl(){paintRefl();$('#rfView').hidden=false;document.body.style.overflow='hidden';$('#rfClose').focus()}
+function openRefl(){paintRefl();rfTab(false);$('#rfView').hidden=false;document.body.style.overflow='hidden';$('#rfClose').focus()}
 function closeRefl(){$('#rfView').hidden=true;document.body.style.overflow=''}
-$('#rfClose').onclick=closeRefl;
+$('#rfClose').onclick=closeRefl;$('#rfTabK').onclick=()=>rfTab(false);$('#rfTabU').onclick=()=>rfTab(true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rfView').hidden)closeRefl()});
 let AC;const ctx=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC};
 function beep(t0){const c=ctx();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.frequency.value=740;g.gain.value=.2;o.connect(g).connect(c.destination);const t=c.currentTime+t0;o.start(t);o.stop(t+.3)}
@@ -597,6 +626,36 @@ function paintRDone(){const l=$('#rfDone');if(!l)return;l.textContent='';
 function paintRefl(){const l=$('#rfList');l.textContent='';
  if(!S.rq.length){const e=document.createElement('div');e.className='empty';e.textContent='Keine Reflexionsfragen. Du kannst sie unter Einstellungen hinzufügen.';l.append(e)}
  S.rq.forEach(q=>{if(!(q.t||'').trim())return;const r=document.createElement('div');r.className='rfrow';const t=document.createElement('div');t.className='q';t.append(q.t);r.append(t,voteRow(q.id));l.append(r)});paintRDone()}
+/* Reflexion Unterricht: Rückmeldung an die Lehrkraft, zwei Themen mit je grün, orange, rot (gerade Plätze = Thema 1).
+   Die Zahlen stehen in S.un, nicht im Protokoll und nicht in der PDF; „Neue Sitzung“ leert sie. */
+const UN_TH=["Vorbereitung und Ablauf", "Aufgaben und Hilfen"];
+const UN_IT=[
+ "Der Unterricht war gut vorbereitet. Ich wusste immer, was ich tun soll.",
+ "Die Aufgaben haben zu mir gepasst. Ich hatte genug Hilfen und konnte gut lernen.",
+ "Der Ablauf war meistens klar. Manches habe ich nicht verstanden.",
+ "Die Aufgaben haben zum Teil gepasst. Manchmal hat mir Hilfe gefehlt.",
+ "Der Ablauf war unklar. Ich wusste oft nicht, was ich tun soll.",
+ "Die Aufgaben haben nicht zu mir gepasst. Ich hatte zu wenig Hilfe und konnte wenig lernen."
+];
+const UN_C=['#15803d','#15803d','#c2620a','#c2620a','#b91c1c','#b91c1c'];let unEv=false;
+function rfTab(u){$('#rfUn').hidden=!u;$('#rfKr').hidden=u;$('#rfTabU').setAttribute('aria-pressed',u);$('#rfTabK').setAttribute('aria-pressed',!u);if(u){unEv=false;buildUn()}}
+function buildUn(){if(!Array.isArray(S.un)||S.un.length!==6)S.un=[0,0,0,0,0,0];const g=$('#unCards');g.textContent='';
+ UN_IT.forEach((t,i)=>{const c=document.createElement('div');c.className='uc';c.style.setProperty('--c',UN_C[i]);c.setAttribute('role','button');c.setAttribute('aria-label',t);
+  const el=(k,x,n='div')=>{const e=document.createElement(n);e.className=k;e.textContent=x;return e},inn=el('uin','');inn.append(el('upct',''),el('utag',UN_TH[i%2]),el('utx',t));
+  const m=el('umin','−','button');m.type='button';m.title='Eins weniger';m.setAttribute('aria-label','Eins weniger');m.onclick=e=>{e.stopPropagation();unAdd(i,-1)};
+  c.append(inn,el('ucnt','0','span'),m,el('ubar','','span'));c.onclick=()=>unAdd(i,1);g.append(c)});paintUn();requestAnimationFrame(fitUn)}
+function unAdd(i,d){S.un[i]=Math.max(0,Math.min(999,S.un[i]+d));save();paintUn()}
+function paintUn(){const sum=[0,1].map(k=>S.un[k]+S.un[k+2]+S.un[k+4]),cs=[...document.querySelectorAll('#unCards .uc')];
+ const ord=[0,1].map(k=>[k,k+2,k+4].sort((a,b)=>unEv?S.un[b]-S.un[a]||a-b:a-b));
+ cs.forEach((c,i)=>{const p=S.un[i]/Math.max(1,sum[i%2])*100;c.querySelector('.ucnt').textContent=S.un[i];c.querySelector('.upct').textContent=Math.round(p)+' %';c.style.setProperty('--p',p+'%');c.style.order=ord[i%2].indexOf(i)*2+i%2});
+ [0,1].forEach(k=>{const e=$('#unT'+k),a=document.createElement('span'),b=document.createElement('b');a.textContent=UN_TH[k];b.textContent=sum[k];e.replaceChildren(a,': ',b)});
+ $('#unCards').classList.toggle('ev',unEv);$('#unEval').textContent=unEv?'Unsortiert':'Auswerten'}
+/* Schrift so groß wie möglich, ohne dass Text abgeschnitten wird */
+function fitUn(){document.querySelectorAll('#unCards .utx').forEach(t=>{const c=t.closest('.uc'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;let f=Math.max(12,Math.min(h*.15,w*.095,44));
+ for(let i=0;i<30;i++){t.style.fontSize=f.toFixed(1)+'px';if((t.scrollHeight<=t.clientHeight+1&&t.scrollWidth<=t.clientWidth+1)||f<=11)break;f*=.93}})}
+addEventListener('resize',()=>{if(!$('#rfUn').hidden)fitUn()});
+$('#unEval').onclick=()=>{unEv=!unEv;paintUn();requestAnimationFrame(fitUn)};
+$('#unReset').onclick=()=>{if(!confirm('Alle Zählungen auf 0 setzen?'))return;S.un=[0,0,0,0,0,0];unEv=false;save();paintUn();fitUn()};
 /* Lärmampel mit Alarm */
 const A_TXT={green:'Alles gut',yellow:'Etwas leiser',red:'Zu laut!'};
 const mic={on:false,stream:null,src:null,an:null,buf:null,raf:0,lvl:0,redUntil:0,yelUntil:0,light:null};
@@ -1105,6 +1164,23 @@ const D = {
   'Reflexionsfrage': ['Reflection question', 'Question de réflexion'],
   'Entfernen': ['Remove', 'Retirer'],
   'Reflexion': ['Reflection', 'Réflexion'],
+  "Unterricht": ["Lesson", "Cours"],
+  "Wie war der Unterricht heute für dich?": ["How was today’s lesson for you?", "Comment as-tu trouvé le cours aujourd’hui ?"],
+  "Tippe zu beiden Themen je eine Karte an.": ["Tap one card for each of the two topics.", "Touche une carte pour chacun des deux thèmes."],
+  "Vorbereitung und Ablauf": ["Preparation and structure", "Préparation et déroulement"],
+  "Aufgaben und Hilfen": ["Tasks and support", "Tâches et aides"],
+  "Der Unterricht war gut vorbereitet. Ich wusste immer, was ich tun soll.": ["The lesson was well prepared. I always knew what to do.", "Le cours était bien préparé. Je savais toujours ce que je devais faire."],
+  "Die Aufgaben haben zu mir gepasst. Ich hatte genug Hilfen und konnte gut lernen.": ["The tasks were right for me. I had enough support and could learn well.", "Les tâches me convenaient. J’avais assez d’aide et j’ai pu bien apprendre."],
+  "Der Ablauf war meistens klar. Manches habe ich nicht verstanden.": ["The lesson was mostly clear. There were some things I didn’t understand.", "Le déroulement était clair la plupart du temps. Je n’ai pas tout compris."],
+  "Die Aufgaben haben zum Teil gepasst. Manchmal hat mir Hilfe gefehlt.": ["Some of the tasks were right for me. Sometimes I needed more help.", "Une partie des tâches me convenait. Parfois, il m’a manqué de l’aide."],
+  "Der Ablauf war unklar. Ich wusste oft nicht, was ich tun soll.": ["The lesson was unclear. I often didn’t know what to do.", "Le déroulement n’était pas clair. Souvent, je ne savais pas ce que je devais faire."],
+  "Die Aufgaben haben nicht zu mir gepasst. Ich hatte zu wenig Hilfe und konnte wenig lernen.": ["The tasks were not right for me. I had too little help and could learn only a little.", "Les tâches ne me convenaient pas. J’avais trop peu d’aide et j’ai peu appris."],
+  "Klassenrat": ["Class council", "Conseil de classe"],
+  "Auswerten": ["Evaluate", "Évaluer"],
+  "Unsortiert": ["Unsorted", "Non trié"],
+  "Eins weniger": ["One less", "Un de moins"],
+  "Zurücksetzen": ["Reset", "Réinitialiser"],
+  "Alle Zählungen auf 0 setzen?": ["Reset all counts to 0?", "Remettre tous les compteurs à 0 ?"],
   'Geklärt und beschlossen': ['Resolved and decided', 'Réglé et décidé'],
   'Tippe bei jeder Frage auf gut, mittel oder schlecht, sooft Stimmen gezählt werden sollen. Hinter jedem geklärten Thema steht der Beschluss.': ['For each question, tap good, medium or bad as often as votes should be counted. The decision is shown behind each resolved topic.', 'Pour chaque question, touche bien, moyen ou mauvais autant de fois que de voix à compter. La décision figure derrière chaque sujet réglé.'],
   'gut': ['good', 'bien'],
@@ -1316,6 +1392,23 @@ const ES = {
   "Reflexionsfrage": "Pregunta de reflexión",
   "Entfernen": "Quitar",
   "Reflexion": "Reflexión",
+  "Unterricht": "Clase",
+  "Wie war der Unterricht heute für dich?": "¿Cómo ha sido la clase de hoy para ti?",
+  "Tippe zu beiden Themen je eine Karte an.": "Toca una tarjeta para cada uno de los dos temas.",
+  "Vorbereitung und Ablauf": "Preparación y desarrollo",
+  "Aufgaben und Hilfen": "Tareas y ayudas",
+  "Der Unterricht war gut vorbereitet. Ich wusste immer, was ich tun soll.": "La clase estaba bien preparada. Siempre sabía lo que tenía que hacer.",
+  "Die Aufgaben haben zu mir gepasst. Ich hatte genug Hilfen und konnte gut lernen.": "Las tareas eran adecuadas para mí. Tuve suficiente ayuda y pude aprender bien.",
+  "Der Ablauf war meistens klar. Manches habe ich nicht verstanden.": "El desarrollo estuvo claro casi siempre. Hubo cosas que no entendí.",
+  "Die Aufgaben haben zum Teil gepasst. Manchmal hat mir Hilfe gefehlt.": "Una parte de las tareas era adecuada para mí. A veces me faltó ayuda.",
+  "Der Ablauf war unklar. Ich wusste oft nicht, was ich tun soll.": "El desarrollo no estuvo claro. Muchas veces no sabía lo que tenía que hacer.",
+  "Die Aufgaben haben nicht zu mir gepasst. Ich hatte zu wenig Hilfe und konnte wenig lernen.": "Las tareas no eran adecuadas para mí. Tuve muy poca ayuda y pude aprender poco.",
+  "Klassenrat": "Consejo de clase",
+  "Auswerten": "Evaluar",
+  "Unsortiert": "Sin ordenar",
+  "Eins weniger": "Uno menos",
+  "Zurücksetzen": "Restablecer",
+  "Alle Zählungen auf 0 setzen?": "¿Poner todos los recuentos a 0?",
   "Geklärt und beschlossen": "Aclarado y decidido",
   "Tippe bei jeder Frage auf gut, mittel oder schlecht, sooft Stimmen gezählt werden sollen. Hinter jedem geklärten Thema steht der Beschluss.": "En cada pregunta, toca bien, regular o mal tantas veces como votos haya que contar. Detrás de cada tema aclarado está el acuerdo.",
   "gut": "bien",

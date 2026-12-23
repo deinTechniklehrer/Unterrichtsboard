@@ -1,6 +1,6 @@
 # Unterrichtsboard
 
-Übersichtsseite für Lehrkräfte zum Zeigen per Beamer/Apple TV: Timer, Stundenfahrplan mit Aufgabe pro Phase, Sozialform, Lautstärkeampel, iPad-Nutzung (inkl. „Wo liegt das iPad?“), KI-Nutzung mit AI-Badge-Stufen und Reflexion am Stundenende.
+Übersichtsseite für Lehrkräfte zum Zeigen per Beamer/Apple TV: Timer, Stundenfahrplan mit Aufgabe pro Phase, Sozialform, Lautstärkeampel, iPad-Nutzung (inkl. „Wo liegt das iPad?“), KI-Nutzung mit AI-Badge-Stufen und Reflexion am Stundenende (auch als Rückmeldung zum Unterricht an die Lehrkraft).
 
 Weitere Boards in diesem Repository:
 

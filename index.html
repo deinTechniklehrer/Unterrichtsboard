@@ -313,6 +313,8 @@ body.clean .rminus{display:none}
 #rfClose svg{display:none}
 #rfEdit svg{display:none}
 @media (max-width:640px){ #rfEdit svg{display:block; width:20px; height:20px} #rfEdit:not(.primary) .lbl{display:none} #rfEdit:not(.primary){min-width:0; width:var(--btn-h); padding:0} .ov-tag{display:none} .ov-tabs{margin-left:0} .ov-tabs .btn{padding:0 9px; font-size:14px} #rfClose .lbl{display:none} #rfClose svg{display:block; width:20px; height:20px} #rfClose{min-width:0; width:var(--btn-h); padding:0} }
+@media (max-width:1000px){ .ov-tabs .lg{display:none} .ov-tabs .sm{display:inline} #rfEdit svg{display:block; width:20px; height:20px} #rfEdit:not(.primary) .lbl{display:none} #rfEdit:not(.primary){min-width:0; width:var(--btn-h); padding:0} }
+@media (max-width:640px){ #reflex .ov-head{flex-wrap:wrap} #reflex .ov-tabs{order:9; flex:1 1 100%; margin:0} #reflex .ov-tabs .btn{flex:1 1 auto; min-width:0; padding:0 4px} }
 .oc-grid{flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); gap:clamp(8px,1.2vw,16px)}
 @media (max-aspect-ratio:1/1){ .oc-grid{grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(3,1fr)} }
 .ocard{
@@ -333,6 +335,13 @@ body.clean .ominus{display:none}
 .orank{display:none; position:absolute; left:6cqw; top:5cqh; font-weight:900; color:var(--c); font-size:min(16cqh,10cqw)}
 .oc-grid.evaluated .obar, .oc-grid.evaluated .orank{display:block}
 .oc-grid.evaluated .ocard.zero{opacity:.45}
+/* Reflexion Unterricht (Wunsch Daniel, 23.12.2026): Rückmeldung an die Lehrkraft, zwei Themen mit je grün, orange, rot.
+   Quer steht jedes Thema in einer Zeile, hoch in einer Spalte. */
+@media (min-aspect-ratio:1/1){ .oc-grid.two{grid-auto-flow:column} }
+.ov-sub{flex:none; text-align:center; color:var(--muted); font-weight:700; font-size:clamp(14px,min(2.6vw,2.8vh),26px); margin-top:-.4em}
+.ov-sub[hidden]{display:none}
+.otag{flex:none; font-weight:800; line-height:1.15; color:var(--c); font-size:clamp(11px,min(9cqh,5cqw),22px); margin-bottom:3cqh}
+:root[data-theme="dark"] .otag{color:color-mix(in srgb,var(--c) 45%,#fff)}
 /* Flow-Diagramm */
 .fl-wrap{flex:1; min-height:0; display:flex; gap:10px}
 .fl-y{flex:none; display:flex; flex-direction:column; justify-content:space-between; align-items:center; color:var(--muted); font-weight:700; font-size:clamp(12px,1.8vh,17px); padding:4px 0 calc(clamp(12px,1.8vh,17px) * 1.6 + 10px)}
@@ -363,6 +372,7 @@ body.clean .ominus{display:none}
 .oc-total{font-weight:800; color:var(--muted); font-size:clamp(15px,2.2vh,22px)}
 body.clean #ofReset, body.clean #flReset, body.clean #flUndo{display:none}
 @media (max-width:640px){ #flUndo{font-size:14px; padding:0 10px} .oc-total{font-size:13px} .oc-foot{flex-wrap:wrap} #rfPaneFlow .oc-total{flex:1 1 100%} }
+.oc-th{display:inline-block; margin-right:1em}
 .ov-foot{flex:none; text-align:center; color:var(--muted); font-weight:700; font-size:clamp(15px,min(2.6vw,3vh),30px)}
 .overlay.editing [data-edit]{outline:2px dashed var(--accent); outline-offset:4px; border-radius:6px; -webkit-user-select:text; user-select:text; cursor:text}
 .overlay.editing .rcard{cursor:default}
@@ -927,6 +937,7 @@ dialog::backdrop{background:rgba(5,10,18,.5)}
     <p><strong>QR-Code:</strong> Die Kachel (anfangs aus, Einstellungen) führt zur Übersicht „Deine Lernplattformen AWT“ für Schüler:innen. Antippen zeigt den Code bildschirmfüllend.</p>
     <p><strong>Timer und Fahrplan:</strong> −10 und +10 stellen die Zeit in Zehn-Minuten-Schritten. Jede Phase im Fahrplan kann eine Dauer in Minuten haben (Vorlage: Einstieg 10, Arbeitsphase 70, Sicherung 10). Beim Wechsel der Phase lädt der Timer diese Zeit. Mit dem Kreispfeil-Knopf im Fahrplan schaltest du „Automatisch weiter“ ein: Ist die Zeit einer Phase abgelaufen, springt der Fahrplan zur nächsten Phase und der Timer läuft mit deren Minuten weiter. Bei einer Phase mit „Sicherung“ im Namen wechselt die Sozialform auf Plenum (wenn die Phase keine eigene hat) und der Arbeitsort auf „Nur im Raum“.</p>
     <p><strong>Reflexion:</strong> Der Sprechblasen-Knopf oben öffnet die Reflexion am Stundenende im Vollbild. Die Klasse schätzt sich ein: Jede:r kommt einmal nach vorn und tippt die passende Karte an, das Board zählt mit (wie beim offenen Arbeiten). „−“ nimmt eine Stimme zurück, „Auswerten“ sortiert nach Stimmen, „Zurücksetzen“ setzt alle Zählungen auf 0. Mit „Text anpassen“ änderst du Frage und Stufen. Im Reiter „Flow“ setzt jede:r einen Punkt ins Flow-Diagramm (Können gegen Anforderung): grün = Flow, rot = Überforderung, blau = Langeweile. Im Reiter „Offenes Arbeiten“ stehen sechs Aussagen, klar abgestuft: zwei gute (grün), zwei mittlere (gelb/orange), zwei schlechte (rot). Jedes Antippen zählt eins hoch, „−“ korrigiert, „Auswerten“ sortiert die Aussagen nach Anzahl.</p>
+    <p><strong>Reflexion Unterricht:</strong> Im Reiter „Unterricht“ gibt die Klasse dir eine Rückmeldung zur Stunde. Zu zwei Themen („Vorbereitung und Ablauf“, „Aufgaben und Hilfen“) stehen je eine grüne, eine orange und eine rote Aussage. Jede:r tippt pro Thema eine Karte an. „Auswerten“ zeigt für jedes Thema die Anteile in Prozent. Namen werden nicht erfasst, die Zahlen bleiben auf diesem Gerät. Vor der nächsten Klasse auf „Zurücksetzen“ tippen.</p>
     <p><strong>Sozialform:</strong> Neben Einzel, Partner, Gruppe und Plenum gibt es „max. 2 SuS“ (allein oder zu zweit) und „max. 3 SuS“ (allein, zu zweit oder zu dritt). Gestrichelte Figuren heißen: kann dazukommen, muss aber nicht.</p>
     <p><strong>Arbeitsort:</strong> Zeigt, ob die Klasse auch außerhalb des Klassenraums arbeiten darf.</p>
     <p><strong>KI-Nutzung:</strong> Neben „Keine KI“ und „KI erlaubt“ kannst du die Stufe aus dem AI Badge zeigen: Level 1 (Prompt Trainee), Level 2 (Prompt Engineer) oder Level 3 (AI Architect).</p>
@@ -965,6 +976,7 @@ dialog::backdrop{background:rgba(5,10,18,.5)}
   <div class="ov-head">
     <span class="ov-tag">Reflexion</span>
     <div class="ov-tabs" role="tablist">
+      <button class="btn" data-tab="unterr" role="tab"><span class="lg">Unterricht</span><span class="sm">Unterr.</span></button>
       <button class="btn" data-tab="ipad" role="tab"><span class="lg">iPad-Arbeit</span><span class="sm">iPad</span></button>
       <button class="btn" data-tab="offen" role="tab"><span class="lg">Offenes Arbeiten</span><span class="sm">Offen</span></button>
       <button class="btn" data-tab="flow" role="tab">Flow</button>
@@ -981,6 +993,7 @@ dialog::backdrop{background:rgba(5,10,18,.5)}
   </div>
   <div class="ov-pane" id="rfPaneOffen" hidden>
     <div class="ov-q" id="ofQ" data-edit="oq"></div>
+    <div class="ov-sub" id="ofSub" hidden>Tippe zu beiden Themen je eine Karte an.</div>
     <div class="oc-grid" id="ofCards"></div>
     <div class="oc-foot">
       <span class="oc-total" id="ofTotal">0 Stimmen</span>
@@ -1056,6 +1069,20 @@ const DEF = {
     foot: 'Was mache ich nächstes Mal anders?'
   },
   rfTab: 'ipad',
+  // Unterricht: gerade Plätze = Thema 1, ungerade = Thema 2; Reihenfolge grün, grün, orange, orange, rot, rot
+  reflex4: {
+    q: 'Wie war der Unterricht heute für dich?',
+    th: ['Vorbereitung und Ablauf', 'Aufgaben und Hilfen'],
+    items: [
+      'Der Unterricht war gut vorbereitet. Ich wusste immer, was ich tun soll.',
+      'Die Aufgaben haben zu mir gepasst. Ich hatte genug Hilfen und konnte gut lernen.',
+      'Der Ablauf war meistens klar. Manches habe ich nicht verstanden.',
+      'Die Aufgaben haben zum Teil gepasst. Manchmal hat mir Hilfe gefehlt.',
+      'Der Ablauf war unklar. Ich wusste oft nicht, was ich tun soll.',
+      'Die Aufgaben haben nicht zu mir gepasst. Ich hatte zu wenig Hilfe und konnte wenig lernen.'
+    ],
+    counts: [0, 0, 0, 0, 0, 0]
+  },
   reflex2: {
     q: 'Wie lief das offene Arbeiten heute?',
     items: [
@@ -1908,7 +1935,10 @@ function updateReflex1(animate) {
 }
 // Reflexion „Offenes Arbeiten“ (und „Aufräumen“): 6 Aussagen, abgestuft von gut (grün) über mittel bis schlecht (rot), Antippen zählt mit
 const OF_COLORS = ['#15803d', '#4f9a1f', '#c99700', '#e07b0a', '#d6481f', '#b91c1c'];
+const UN_COLORS = ['#15803d', '#15803d', '#c2620a', '#c2620a', '#b91c1c', '#b91c1c'];
 let ofEvaluated = false;
+const RF2 = () => S.rfTab === 'unterr' ? S.reflex4 : S.reflex2;
+const RF2_TABS = ['unterr', 'offen'];
 const RF_OLD = {"reflex2": ["Ich habe konzentriert an meinen Aufgaben gearbeitet.", "Ich habe meine Zeit gut eingeteilt.", "Bei Problemen habe ich mir selbst Hilfe geholt.", "Ich habe meine Ergebnisse ordentlich gesichert.", "Ich war manchmal abgelenkt.", "Ich hatte Probleme, meine Aufgaben zu finden.", "Ich hatte Probleme, meine Ergebnisse zu sortieren.", "Ich war stark abgelenkt und habe anderes gemacht."]};
 // Alte Standardaussagen (8 Stück) durch die neuen ersetzen; selbst geschriebene bleiben, Zählung beginnt dann neu
 function rfMigrate(key, r) {
@@ -1920,19 +1950,24 @@ function rfMigrate(key, r) {
   return r;
 }
 function cleanReflex2() {
-  const d = DEF.reflex2, r = rfMigrate('reflex2', S.reflex2 && typeof S.reflex2 === 'object' ? S.reflex2 : {});
-  S.reflex2 = {
-    q: typeof r.q === 'string' ? r.q : d.q,
-    items: d.items.map((t, i) => (Array.isArray(r.items) && typeof r.items[i] === 'string') ? r.items[i] : t),
-    counts: d.counts.map((c, i) => (Array.isArray(r.counts) && Number.isFinite(+r.counts[i])) ? Math.max(0, Math.min(999, Math.round(+r.counts[i]))) : 0)
-  };
+  for (const key of ['reflex2', 'reflex4']) {
+    const d = DEF[key], r = rfMigrate(key, S[key] && typeof S[key] === 'object' ? S[key] : {});
+    S[key] = {
+      ...(d.th ? { th: d.th.map((t, i) => (Array.isArray(r.th) && typeof r.th[i] === 'string') ? r.th[i] : t) } : {}),
+      q: typeof r.q === 'string' ? r.q : d.q,
+      items: d.items.map((t, i) => (Array.isArray(r.items) && typeof r.items[i] === 'string') ? r.items[i] : t),
+      counts: d.counts.map((c, i) => (Array.isArray(r.counts) && Number.isFinite(+r.counts[i])) ? Math.max(0, Math.min(999, Math.round(+r.counts[i]))) : 0)
+    };
+  }
 }
 function renderReflex2() {
   cleanReflex2();
-  $('#ofQ').textContent = S.reflex2.q;
-  $('#ofCards').innerHTML = S.reflex2.items.map((t, i) => `
-    <div class="ocard" data-i="${i}" style="--c:${OF_COLORS[i]}" role="button" aria-label="${esc(t)}">
-      <div class="oin"><div class="otx" data-edit="o.${i}">${esc(t)}</div></div>
+  const th = RF2().th; // nur „Unterricht“ hat zwei Themen
+  $('#ofQ').textContent = RF2().q;
+  $('#ofSub').hidden = !th; $('#ofCards').classList.toggle('two', !!th);
+  $('#ofCards').innerHTML = RF2().items.map((t, i) => `
+    <div class="ocard" data-i="${i}" style="--c:${(th ? UN_COLORS : OF_COLORS)[i]}" role="button" aria-label="${esc(t)}">
+      <div class="oin">${th ? `<div class="otag" data-edit="t.${i % 2}">${esc(th[i % 2])}</div>` : ''}<div class="otx" data-edit="o.${i}">${esc(t)}</div></div>
       <span class="orank"></span><span class="ocnt">0</span>
       <button class="ominus" data-minus="${i}" aria-label="Eins weniger" title="Eins weniger">−</button>
       <span class="obar"></span>
@@ -1940,15 +1975,17 @@ function renderReflex2() {
   updateReflex2(false);
 }
 function updateReflex2(animate) {
-  const c = S.reflex2.counts, total = c.reduce((a, b) => a + b, 0), max = Math.max(1, ...c);
+  const c = RF2().counts, total = c.reduce((a, b) => a + b, 0), max = Math.max(1, ...c), th = RF2().th;
+  const part = i => c.reduce((a, n, k) => k % 2 === i % 2 ? a + n : a, 0); // Stimmen im selben Thema
   const cards = $$('#ofCards .ocard');
   cards.forEach(el => {
     const i = +el.dataset.i;
     el.querySelector('.ocnt').textContent = c[i];
-    el.querySelector('.obar').style.setProperty('--p', (c[i] / max * 100).toFixed(1) + '%');
+    el.querySelector('.obar').style.setProperty('--p', (c[i] / (th ? Math.max(1, part(i)) : max) * 100).toFixed(1) + '%');
     el.classList.toggle('zero', !c[i]);
   });
-  $('#ofTotal').textContent = total + (total === 1 ? ' Stimme' : ' Stimmen');
+  if (th) $('#ofTotal').innerHTML = th.map((t, i) => `<span class="oc-th"><span>${esc(t)}</span>: <b>${part(i)}</b></span>`).join(' ');
+  else $('#ofTotal').textContent = total + (total === 1 ? ' Stimme' : ' Stimmen');
   $('#ofEval').textContent = ofEvaluated ? 'Unsortiert' : 'Auswerten';
   $('#ofCards').classList.toggle('evaluated', ofEvaluated);
   fitReflex2();
@@ -1956,7 +1993,9 @@ function updateReflex2(animate) {
   const before = animate ? cards.map(el => el.getBoundingClientRect()) : null;
   const order = c.map((n, i) => i);
   if (ofEvaluated) order.sort((a, b) => c[b] - c[a] || a - b);
-  order.forEach((i, pos) => { cards[i].style.order = pos; cards[i].querySelector('.orank').textContent = ofEvaluated ? (pos + 1) + '.' : ''; });
+  // zwei Themen: innerhalb des Themas sortieren, die Karten bleiben in ihrer Zeile
+  if (ofEvaluated && th) { const [x, y] = [0, 1].map(k => order.filter(i => i % 2 === k)); order.splice(0, order.length, ...x.flatMap((v, k) => [v, y[k]])); }
+  order.forEach((i, pos) => { cards[i].style.order = pos; cards[i].querySelector('.orank').textContent = !ofEvaluated ? '' : th ? Math.round(c[i] / Math.max(1, part(i)) * 100) + ' %' : (pos + 1) + '.'; });
   if (animate) {
     cards.forEach((el, k) => {
       const a = before[k], b = el.getBoundingClientRect();
@@ -2004,12 +2043,14 @@ function renderFlow(popLast) {
 }
 function setRfTab(tab) {
   if ($('#reflex').classList.contains('editing')) setReflexEdit(false);
-  S.rfTab = ['ipad', 'offen', 'flow'].includes(tab) ? tab : 'ipad'; save();
+  const prevTab = S.rfTab;
+  S.rfTab = ['unterr', 'ipad', 'offen', 'flow'].includes(tab) ? tab : 'ipad'; save();
+  if (prevTab !== S.rfTab && RF2_TABS.includes(S.rfTab)) { ofEvaluated = false; renderReflex2(); }
   $('#rfPaneIpad').hidden = S.rfTab !== 'ipad';
-  $('#rfPaneOffen').hidden = S.rfTab !== 'offen';
+  $('#rfPaneOffen').hidden = !RF2_TABS.includes(S.rfTab);
   $('#rfPaneFlow').hidden = S.rfTab !== 'flow';
   $$('.ov-tabs .btn').forEach(b => b.classList.toggle('sel', b.dataset.tab === S.rfTab));
-  if (S.rfTab === 'offen') requestAnimationFrame(fitReflex2);
+  if (RF2_TABS.includes(S.rfTab)) requestAnimationFrame(fitReflex2);
 }
 function setReflexEdit(on) {
   $('#reflex').classList.toggle('editing', on);
@@ -2428,21 +2469,22 @@ function bind() {
     const el = e.target.closest('[data-edit]'); if (!el) return;
     const k = el.dataset.edit, v = el.innerText.replace(/\n+$/, '').slice(0, 200);
     if (k === 'q') S.reflex.q = v; else if (k === 'foot') S.reflex.foot = v;
-    else if (k === 'oq') S.reflex2.q = v;
+    else if (k === 'oq') RF2().q = v;
     else if (k === 'fq') S.flow.q = v;
-    else if (k.startsWith('o.')) S.reflex2.items[+k.slice(2)] = v;
+    else if (k.startsWith('t.')) S.reflex4.th[+k.slice(2)] = v;
+    else if (k.startsWith('o.')) RF2().items[+k.slice(2)] = v;
     else { const [i, f] = k.split('.'); S.reflex.items[+i][f] = v; }
     save();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#reflex').classList.contains('open')) closeReflex(); });
   $$('.ov-tabs .btn').forEach(b => b.addEventListener('click', () => setRfTab(b.dataset.tab)));
-  addEventListener('resize', () => { if ($('#reflex').classList.contains('open') && S.rfTab === 'offen') fitReflex2(); });
+  addEventListener('resize', () => { if ($('#reflex').classList.contains('open') && RF2_TABS.includes(S.rfTab)) fitReflex2(); });
   $('#ofCards').addEventListener('click', e => {
     if ($('#reflex').classList.contains('editing')) return;
     const m = e.target.closest('[data-minus]');
-    if (m) { const i = +m.dataset.minus; if (S.reflex2.counts[i] > 0) S.reflex2.counts[i]--; save(); updateReflex2(ofEvaluated); return; }
+    if (m) { const i = +m.dataset.minus; if (RF2().counts[i] > 0) RF2().counts[i]--; save(); updateReflex2(ofEvaluated); return; }
     const c = e.target.closest('.ocard'); if (!c) return;
-    const i = +c.dataset.i; S.reflex2.counts[i] = Math.min(999, S.reflex2.counts[i] + 1); save();
+    const i = +c.dataset.i; RF2().counts[i] = Math.min(999, RF2().counts[i] + 1); save();
     c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 160);
     updateReflex2(ofEvaluated);
   });
@@ -2459,7 +2501,7 @@ function bind() {
   $('#ofEval').addEventListener('click', () => { ofEvaluated = !ofEvaluated; updateReflex2(true); });
   $('#ofReset').addEventListener('click', () => {
     if (!confirm('Alle Zählungen auf 0 setzen?')) return;
-    S.reflex2.counts = S.reflex2.counts.map(() => 0); ofEvaluated = false; save(); updateReflex2(true);
+    RF2().counts = RF2().counts.map(() => 0); ofEvaluated = false; save(); updateReflex2(true);
   });
   $('#kiBtns').addEventListener('click', e => { const b = e.target.closest('[data-ki]'); if (b) setKi(b.dataset.ki === 'no' ? 'no' : +b.dataset.ki); });
 
@@ -3025,6 +3067,18 @@ const D = {
     ['The image stays in this browser tab only until you close it. It is not included when exporting.', 'L’image reste dans cet onglet jusqu’à sa fermeture. Elle n’est pas incluse dans l’export.'],
   // Reflexion
   'iPad-Arbeit': ['iPad work', 'Travail sur iPad'],
+  "Unterricht": ["Lesson", "Cours"],
+  "Unterr.": ["Lesson", "Cours"],
+  "Wie war der Unterricht heute für dich?": ["How was today’s lesson for you?", "Comment as-tu trouvé le cours aujourd’hui ?"],
+  "Tippe zu beiden Themen je eine Karte an.": ["Tap one card for each of the two topics.", "Touche une carte pour chacun des deux thèmes."],
+  "Vorbereitung und Ablauf": ["Preparation and structure", "Préparation et déroulement"],
+  "Aufgaben und Hilfen": ["Tasks and support", "Tâches et aides"],
+  "Der Unterricht war gut vorbereitet. Ich wusste immer, was ich tun soll.": ["The lesson was well prepared. I always knew what to do.", "Le cours était bien préparé. Je savais toujours ce que je devais faire."],
+  "Die Aufgaben haben zu mir gepasst. Ich hatte genug Hilfen und konnte gut lernen.": ["The tasks were right for me. I had enough support and could learn well.", "Les tâches me convenaient. J’avais assez d’aide et j’ai pu bien apprendre."],
+  "Der Ablauf war meistens klar. Manches habe ich nicht verstanden.": ["The lesson was mostly clear. There were some things I didn’t understand.", "Le déroulement était clair la plupart du temps. Je n’ai pas tout compris."],
+  "Die Aufgaben haben zum Teil gepasst. Manchmal hat mir Hilfe gefehlt.": ["Some of the tasks were right for me. Sometimes I needed more help.", "Une partie des tâches me convenait. Parfois, il m’a manqué de l’aide."],
+  "Der Ablauf war unklar. Ich wusste oft nicht, was ich tun soll.": ["The lesson was unclear. I often didn’t know what to do.", "Le déroulement n’était pas clair. Souvent, je ne savais pas ce que je devais faire."],
+  "Die Aufgaben haben nicht zu mir gepasst. Ich hatte zu wenig Hilfe und konnte wenig lernen.": ["The tasks were not right for me. I had too little help and could learn only a little.", "Les tâches ne me convenaient pas. J’avais trop peu d’aide et j’ai peu appris."],
   'Offenes Arbeiten': ['Open learning', 'Travail autonome'],
   'Offen': ['Open', 'Autonome'],
   'Text anpassen': ['Edit text', 'Modifier le texte'],
@@ -3298,6 +3352,18 @@ const ES = {
   "Bild entfernen": "Quitar imagen",
   "Bild schließen": "Cerrar imagen",
   "Das Bild bleibt nur in diesem Browser-Tab, bis du ihn schließt. Beim Exportieren wird es nicht mitgespeichert.": "La imagen se queda solo en esta pestaña del navegador hasta que la cierres. No se guarda al exportar.",
+  "Unterricht": "Clase",
+  "Unterr.": "Clase",
+  "Wie war der Unterricht heute für dich?": "¿Cómo ha sido la clase de hoy para ti?",
+  "Tippe zu beiden Themen je eine Karte an.": "Toca una tarjeta para cada uno de los dos temas.",
+  "Vorbereitung und Ablauf": "Preparación y desarrollo",
+  "Aufgaben und Hilfen": "Tareas y ayudas",
+  "Der Unterricht war gut vorbereitet. Ich wusste immer, was ich tun soll.": "La clase estaba bien preparada. Siempre sabía lo que tenía que hacer.",
+  "Die Aufgaben haben zu mir gepasst. Ich hatte genug Hilfen und konnte gut lernen.": "Las tareas eran adecuadas para mí. Tuve suficiente ayuda y pude aprender bien.",
+  "Der Ablauf war meistens klar. Manches habe ich nicht verstanden.": "El desarrollo estuvo claro casi siempre. Hubo cosas que no entendí.",
+  "Die Aufgaben haben zum Teil gepasst. Manchmal hat mir Hilfe gefehlt.": "Una parte de las tareas era adecuada para mí. A veces me faltó ayuda.",
+  "Der Ablauf war unklar. Ich wusste oft nicht, was ich tun soll.": "El desarrollo no estuvo claro. Muchas veces no sabía lo que tenía que hacer.",
+  "Die Aufgaben haben nicht zu mir gepasst. Ich hatte zu wenig Hilfe und konnte wenig lernen.": "Las tareas no eran adecuadas para mí. Tuve muy poca ayuda y pude aprender poco.",
   "iPad-Arbeit": "Trabajo con iPad",
   "Offenes Arbeiten": "Trabajo abierto",
   "Offen": "Abierto",
