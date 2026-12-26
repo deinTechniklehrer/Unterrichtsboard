@@ -382,13 +382,48 @@ body.clean #ofReset, body.clean #flReset, body.clean #flUndo{display:none}
 #tFokus .s-text{hyphens:manual;white-space:normal}
 #tFokus.long .s-text{font-size:min(10cqh,9.5cqw)}
 #tFokus.long .big{height:min(44cqh,60cqw)}
-#foBtns{flex-wrap:nowrap}#foBtns .btn{flex:1 1 0;min-width:0;padding:0 2px}#foBtns .btn svg{width:26px;height:26px}
 .so-btns{gap:4px}
 .so-btns .btn{flex:1 1 0; min-width:0; max-width:130px; padding:0 4px}
 .so-btns .btn svg{width:28px; height:28px}
 @container (min-width:560px){ .so-btns .btn svg{display:none} }
 @container (max-width:559.98px){ .so-btns .btn .lbl{display:none} }
 @container (max-width:300px){ .so-btns{flex-wrap:wrap} .so-btns .btn{flex:1 1 28%; max-width:none} }
+/* MachSelbst-Kachel: oben die Form, darunter Thema (Intro, Fokus) oder Stunde (Mach3, Mach7).
+   In schmalen Kacheln steht immer nur eine der beiden Reihen, „‹“ führt zurück. */
+#tFokus .ctrl{gap:4px}
+#tFokus .ctrl + .ctrl{margin-top:5px}
+#tFokus .ctrl .btn{flex:1 1 auto; min-width:0; height:40px; padding:0 4px; font-size:clamp(12px,3.9cqw,18px)}
+#tFokus .ctrl .btn svg{width:26px; height:26px}
+#foForms .btn.sicher{flex:0 1 44px}
+#foSub2 .btn{flex-basis:0}
+#foSub2 .btn .lbl{display:none}
+#foSub2 .btn.wide{flex-grow:1.7}
+#foSub2 .btn.back,#foSub2 .btn.step,#foSub2 .fo-std{display:none}
+#foSub2 .fo-std{flex:2 1 0; min-width:0; align-items:center; justify-content:center; font-weight:800; font-size:15px; white-space:nowrap}
+.fo-pill{display:none; flex:none; padding:.12em .7em; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-weight:850; font-size:min(10cqh,8cqw); line-height:1.2; white-space:nowrap}
+#tFokus.pill .fo-pill{display:block}
+#tFokus.pill .big{height:min(46cqh,64cqw)}
+#tFokus .s-sub{font-size:min(9cqh,6.6cqw)}
+#tFokus.mach .big{aspect-ratio:auto; width:96cqw; height:min(50cqh,44cqw)}
+#tFokus.mach .s-text{font-size:min(17cqh,9.6cqw)}
+#tFokus.fix .big{cursor:default}
+@container (min-width:560px){ #foSub2.th .btn .lbl{display:inline} }
+@container (max-width:359.98px){
+  #foSub2.long .btn.n{display:none}
+  #foSub2.long .btn.step,#foSub2.long .fo-std{display:flex}
+}
+@container (max-width:299.98px){
+  #foForms{flex-wrap:wrap}
+  #tFokus #foForms .btn{flex:1 1 26%; min-width:fit-content; height:34px; padding:0 2px; font-size:clamp(11.5px,7cqw,15px)}
+  #foSub2.long .fo-std{display:none}
+  #tFokus #foSub2 .btn{height:34px; padding:0 1px}
+  #tFokus #foSub2 .btn svg{width:22px; height:22px}
+  #foSub2 .btn.back{display:flex}
+  #tFokus .ctrl + .ctrl{margin-top:0}
+  #tFokus.two #foForms, #tFokus:not(.two) #foSub2{display:none}
+  #tFokus .fo-g{display:none}
+}
+@container (max-width:189.98px){ #tFokus .ctrl{gap:3px} #tFokus #foForms .btn{padding:0; height:32px; font-size:10.5px; letter-spacing:-.02em} #tFokus #foSub2 .btn{padding:0} #tFokus #foSub2 .btn svg{width:17px; height:17px} }
 
 /* ---------- Aufgabe ---------- */
 .task-vis{position:relative; justify-content:flex-start}
@@ -1006,13 +1041,15 @@ body.tight .tb-chip{min-height:34px;font-size:clamp(12px,1.1vw,16px)}
         <div class="tb-clean-btns"><button class="btn" id="cleanRefl">Reflexion</button><button class="btn" id="cleanSave" hidden>Speichern</button><button class="btn" id="cleanEnd">Aufräumen beenden</button></div></div></div>
     </section>
     <section class="tile" id="tFokus" data-k="fokus">
-      <div class="label">Fokus</div>
+      <div class="label">MachSelbst</div>
       <div class="vis">
-        <div class="big" id="foBig" role="button" aria-label="Fokus wechseln"></div>
-        <div class="s-text" id="foText">Freie Wahl</div>
+        <div class="fo-pill" id="foPill"></div>
+        <div class="big" id="foBig"></div>
+        <div class="s-text" id="foText">Lernzeit</div>
         <div class="s-sub" id="foSub"></div>
       </div>
-      <div class="ctrl so-btns" id="foBtns"></div>
+      <div class="ctrl" id="foForms"></div>
+      <div class="ctrl" id="foSub2"></div>
     </section>
     <section class="tile" id="tApe" data-k="ape">
       <div class="label" id="apeLbl" data-noi18n>APE</div>
@@ -1074,7 +1111,7 @@ body.tight .tb-chip{min-height:34px;font-size:clamp(12px,1.1vw,16px)}
 
     <h3>Kacheln anzeigen</h3>
     <label class="row">APE <input type="checkbox" class="sw" data-show="ape"></label>
-    <label class="row">Fokus <input type="checkbox" class="sw" data-show="fokus"></label>
+    <label class="row">MachSelbst <input type="checkbox" class="sw" data-show="fokus"></label>
     <label class="row">Gefährdungen <input type="checkbox" class="sw" data-show="gefahr"></label>
     <label class="row">Timer <input type="checkbox" class="sw" data-show="timer"></label>
     <div class="row">Größe des Timers (Querformat)
@@ -1147,7 +1184,7 @@ body.tight .tb-chip{min-height:34px;font-size:clamp(12px,1.1vw,16px)}
     <p><strong>Stunde neu starten:</strong> Der Kreispfeil oben rechts (neben dem Zahnrad, auch im Aufräumen sichtbar) fragt nach und setzt dann den Fahrplan auf die erste Phase und den Timer zurück, leert Aufgaben, der Tinkercad-Klassencode, die Markierungen bei Regeln, Gefährdungen und APE und das Bild im Input, beendet Aufräumen und Alarm und lädt das Board neu. Die Verteilung im Aufräumplan wird gelöscht und seine Sperre aufgehoben. Einstellungen, die Aufträge des Aufräumplans und die PIN bleiben. Hilft auch, wenn das Board hängt oder eine neue Fassung laden soll. „Nur Anzeige“ wird dabei ausgeschaltet, damit du gleich einstellen kannst.</p>
     <p><strong>Aufräumen:</strong> In der Aufräumphase bleiben nur Timer, Sicherheit und Alarm aktiv. Sie startet über den Knopf oben oder über eine Phase im Stundenfahrplan, deren Name „Aufräumen“ enthält. „Aufräumen beenden“ springt im Fahrplan zur nächsten Phase. Beim Start erklingen ein Ton und eine Ansage mit der Stimme des Geräts (abschaltbar in den Einstellungen). „Zufällig verteilen“ gibt jedem Auftrag seine Nummern (Fegen je zwei, einstellbar unter „Plan bearbeiten“), alle übrigen Nummern sind Springer und lassen sich noch einem Auftrag zuordnen. Mit „Plan bearbeiten“ passt du die Aufträge an deinen Raum an, „Vorlage wiederherstellen“ holt den ursprünglichen Plan zurück. Ohne Auto-Modus kommt die Ansage erst, wenn du den Timer für das Aufräumen startest. Öffnest du das Aufräumen von Hand (Knopf oben), starten Timer und Ansage nie von selbst, auch nicht im Auto-Modus. So kannst du den Plan vorbereiten: Nummern verteilen, dann „Speichern“ (oben oder unten neben „Aufräumen beenden“). Das Board geht zurück in die Phase, aus der du gekommen bist, der Timer läuft dort weiter, und später nutzt das Aufräumen genau diese Verteilung. Startest du im Aufräumen den Timer, gilt es als echtes Aufräumen, oben steht dann wieder „Beenden“. Mit „Sperren“ schützt du den Aufräumplan mit einer 4-stelligen PIN vor Änderungen; zum Entsperren brauchst du dieselbe PIN. PIN vergessen? „Alles zurücksetzen“ in den Einstellungen hebt die Sperre auf (setzt aber auch alles andere zurück). Gesperrt zeigt der Plan nur noch die Aufträge mit Nummern und blendet leere Felder (Springer, Nicht dabei) und die Einstellknöpfe aus, damit die Aufträge groß zu lesen sind. Im Auto-Modus öffnet sich der Aufräumplan von selbst, der Timer läuft los und die Ansage kommt sofort. Die Aufträge verteilst du trotzdem selbst.</p>
     <p><strong>Reflexion Aufräumen:</strong> Im Reflexions-Fenster gibt es einen eigenen Reiter „Aufräumen“. Die Klasse tippt die Karten an wie beim offenen Arbeiten, „Auswerten“ sortiert nach Stimmen. Du erreichst ihn auch direkt aus der Aufräumphase.</p>
-    <p><strong>Fokus:</strong> Zeigt, woran die Klasse heute arbeitet: Dobot, 3D-Druck, Arduino oder Sicherheitsunterweisung (mit Achtung-Zeichen). Bei „Freie Wahl“ steht „Kein Fokus“, dann suchen sich alle selbst etwas aus. Antippen des großen Bildes schaltet weiter.</p>
+    <p><strong>MachSelbst:</strong> Zeigt, in welcher Form ihr heute arbeitet: Intro, Fokus, Lernzeit, Mach3 oder Mach7. Bei Intro und Fokus wählst du darunter das Thema: Arduino, Robotik, 3D-Druck oder Smart Home. Tippst du das gewählte Thema noch einmal an, ist keins gewählt. In der Lernzeit arbeitet jede:r nach der eigenen Roadmap, deshalb gibt es dort kein Thema. Bei Mach3 und Mach7 wählst du die Stunde (eine Doppelstunde). Die Kachel zeigt den Schritt, den Weg durch Plan, Build und Pitch und wie viele Stunden mit der heutigen noch bleiben. Nach Mach3 folgt der Pitch, nach Mach7 folgen Prep und Pitch. Das Achtung-Zeichen steht für die Sicherheitsunterweisung. Ist die Kachel schmal, erscheint die zweite Auswahl anstelle der ersten, „‹“ führt zurück. Antippen des großen Bildes schaltet zum nächsten Thema oder zur nächsten Stunde.</p>
     <p><strong>APE:</strong> Wähle Robotik oder Arduino. Robotik zeigt ein Foto des Arbeitsplatzes (Laptop, Not-Aus, Roboterarm). Das Foto füllt die ganze Kachel, der Name der APE steht in der Überschrift, die Auswahlknöpfe liegen unten auf dem Bild (in „Nur Anzeige“ ausgeblendet). Antippen zeigt das Foto bildschirmfüllend.</p>
     <p><strong>Gefährdungen:</strong> Nicht gewählte Symbole sind grau, gewählte farbig. In „Nur Anzeige“ siehst du nur die gewählten. Die Warn- und Gebotszeichen folgen ISO 7010 (Grafiken aus dem Paket iso-safety-signs von Karl Norling, MIT-Lizenz, und damit von CC BY-NC-SA ausgenommen). „Fenster auf Kipp“ ist selbst gezeichnet, dafür gibt es kein Normzeichen. Die Anzeige ersetzt keine Kennzeichnung im Raum.</p>
     <p><strong>Stundenfahrplan:</strong> Über den Listen-Knopf oben ein- und ausblenden, mit dem Stift in der Kachel beschriften. „Weiter“ oder Antippen einer Phase schiebt den Pfeil. Ist bei der Phase eine Sozialform gewählt, springt die Sozialform-Kachel automatisch mit. Solange der Fahrplan an ist, hat jede Phase ihre eigene Aufgabe: Was du in die Aufgaben-Kachel tippst, gehört zur aktuellen Phase. Mit „+“ in der Kachel fügst du schnell eine Phase hinzu. Jede Phase kann eine Dauer in Minuten haben (Vorlage: Einstieg 5, Arbeitsphase 70, Aufräumen 10, Sicherung 5). Beim Wechsel der Phase lädt der Timer diese Zeit. Mit dem Auto-Knopf (Pfeilkreis mit Play-Zeichen) springt der Fahrplan nach Ablauf der Zeit selbst zur nächsten Phase und startet den Timer neu. Bei einer Phase mit „Sicherung“ im Namen wechselt die Sozialform auf Plenum (wenn die Phase keine eigene hat) und der Arbeitsort auf „Nur im Raum“.</p>
@@ -1294,7 +1331,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const KEY = 'roboboard.v1';
 const BOARD_VERSION = '05.11.2026 Sprachen';
 const DEF = {
-  theme: 'light', tsize: '2x2', meetT: '', cleanTone: true, cleanVoice: true, alarmVoice: true, ipvBtn: false, ipvStep: true, ipvSound: true, fokus: 'frei', apeRobo: 0, clean: false, sound: true, wake: true,
+  theme: 'light', tsize: '2x2', meetT: '', cleanTone: true, cleanVoice: true, alarmVoice: true, ipvBtn: false, ipvStep: true, ipvSound: true, fokus: 'frei', ms: null, apeRobo: 0, clean: false, sound: true, wake: true,
   show: { timer: true, plan: true, aufgabe: false, sozial: false, ampel: true, ipad: true, ki: false, raus: false, ape: false, fokus: true, gefahr: true, qr: false, tinker: false },
   tinker: '',
   raus: false,
@@ -2106,57 +2143,133 @@ function buildSozial() {
   });
 }
 
-/* ================= Fokus (Tech-Lab-Board) =================
-   Woran die Klasse heute arbeitet: Dobot, 3D-Druck, Arduino oder freie Wahl. Eigene Zeichnungen. */
-const FOKUS = {
-  dobot: { name: 'Dobot', sub: 'Robotik', svg:
-    '<rect x="18" y="80" width="46" height="10" rx="3" fill="#37474f"/><rect x="28" y="70" width="26" height="12" rx="3" fill="#546e7a"/>' +
-    '<path d="M41 70 L34 40" stroke="#1e88e5" stroke-width="10" stroke-linecap="round"/><path d="M34 40 L70 26" stroke="#1e88e5" stroke-width="9" stroke-linecap="round"/>' +
-    '<circle cx="41" cy="70" r="6" fill="#263238"/><circle cx="34" cy="40" r="6" fill="#263238"/><circle cx="70" cy="26" r="5" fill="#263238"/>' +
-    '<path d="M70 31 V44 M64 44 h12 M64 44 v8 M76 44 v8" stroke="#263238" stroke-width="4" stroke-linecap="round" fill="none"/>' +
-    '<rect x="62" y="74" width="16" height="16" rx="2" fill="#ffb300"/>' },
-  druck: { name: '3D-Druck', sub: '', svg:
-    '<rect x="14" y="12" width="72" height="78" rx="6" fill="none" stroke="#455a64" stroke-width="6"/>' +
-    '<rect x="14" y="26" width="72" height="6" fill="#455a64"/><rect x="42" y="24" width="16" height="14" rx="2" fill="#263238"/><path d="M47 38 h6 l-3 6z" fill="#263238"/>' +
-    '<rect x="22" y="80" width="56" height="5" rx="2" fill="#78909c"/>' +
-    '<path d="M38 80 v-14 l12 -9 12 9 v14z" fill="#43a047"/><path d="M38 66 h24 M38 72 h24" stroke="#2e7d32" stroke-width="2"/>' },
-  arduino: { name: 'Arduino', sub: '', svg:
+/* ================= MachSelbst (Tech-Lab-Board, seit 26.12.2026, Wunsch Daniel; vorher „Fokus“) =================
+   Erst die Form (Intro, Fokus, Lernzeit, Mach3, Mach7), dann Thema oder Stunde. Ablauf und Schritte wie im
+   Leitfaden „Technikunterricht weiterdenken“, Teil 2. Gespeichert in S.ms = { f, t, h3, h7 }. Eigene Zeichnungen. */
+const MS_THEMA = {
+  arduino: { name: 'Arduino', svg:
     '<rect x="10" y="22" width="80" height="56" rx="6" fill="#00838f"/>' +
     '<rect x="40" y="38" width="28" height="22" rx="2" fill="#263238"/>' +
     '<path d="M42 38 v-5 M48 38 v-5 M54 38 v-5 M60 38 v-5 M66 38 v-5 M42 60 v5 M48 60 v5 M54 60 v5 M60 60 v5 M66 60 v5" stroke="#b0bec5" stroke-width="2.5"/>' +
     '<rect x="4" y="32" width="16" height="14" rx="2" fill="#b0bec5"/><rect x="6" y="54" width="12" height="14" rx="3" fill="#37474f"/>' +
     '<rect x="30" y="24" width="56" height="5" rx="1" fill="#1b1b1b"/><rect x="40" y="71" width="46" height="5" rx="1" fill="#1b1b1b"/>' +
     '<circle cx="80" cy="40" r="3" fill="#ffeb3b"/>' },
-  sicher: { name: 'Sicherheits­unterweisung', sub: 'Alle hören zu', svg:
-    '<svg x="4" y="8" width="92" height="84" viewBox="0 0 600 524"><use href="#tbTri"/></svg>' },
-  frei: { name: 'Freie Wahl', sub: 'Kein Fokus', svg:
+  robotik: { name: 'Robotik', svg:
+    '<rect x="18" y="80" width="46" height="10" rx="3" fill="#37474f"/><rect x="28" y="70" width="26" height="12" rx="3" fill="#546e7a"/>' +
+    '<path d="M41 70 L34 40" stroke="#1e88e5" stroke-width="10" stroke-linecap="round"/><path d="M34 40 L70 26" stroke="#1e88e5" stroke-width="9" stroke-linecap="round"/>' +
+    '<circle cx="41" cy="70" r="6" fill="#263238"/><circle cx="34" cy="40" r="6" fill="#263238"/><circle cx="70" cy="26" r="5" fill="#263238"/>' +
+    '<path d="M70 31 V44 M64 44 h12 M64 44 v8 M76 44 v8" stroke="#263238" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+    '<rect x="62" y="74" width="16" height="16" rx="2" fill="#ffb300"/>' },
+  druck: { name: '3D-Druck', svg:
+    '<rect x="14" y="12" width="72" height="78" rx="6" fill="none" stroke="#455a64" stroke-width="6"/>' +
+    '<rect x="14" y="26" width="72" height="6" fill="#455a64"/><rect x="42" y="24" width="16" height="14" rx="2" fill="#263238"/><path d="M47 38 h6 l-3 6z" fill="#263238"/>' +
+    '<rect x="22" y="80" width="56" height="5" rx="2" fill="#78909c"/>' +
+    '<path d="M38 80 v-14 l12 -9 12 9 v14z" fill="#43a047"/><path d="M38 66 h24 M38 72 h24" stroke="#2e7d32" stroke-width="2"/>' },
+  smart: { name: 'Smart Home', svg:
+    '<path d="M14 50 L50 18 L86 50 V88 H14z" fill="#5e35b1"/><path d="M6 54 L50 14 L94 54" fill="none" stroke="#37474f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M30 57 a28 28 0 0 1 40 0 M38 66 a17 17 0 0 1 24 0" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><circle cx="50" cy="76" r="4.5" fill="#ffb300"/>' }
+};
+const MS_FORM = {
+  intro: { name: 'Intro', sub: 'Alle zusammen', svg:
+    '<rect x="8" y="12" width="84" height="50" rx="5" fill="#1e88e5"/><path d="M44 27 l18 10 -18 10z" fill="#fff"/>' +
+    '<circle cx="24" cy="76" r="7" fill="#546e7a"/><circle cx="50" cy="76" r="7" fill="#546e7a"/><circle cx="76" cy="76" r="7" fill="#546e7a"/>' +
+    '<path d="M12 95 a12 10 0 0 1 24 0z M38 95 a12 10 0 0 1 24 0z M64 95 a12 10 0 0 1 24 0z" fill="#546e7a"/>' },
+  fokus: { name: 'Fokus', sub: 'Ein Thema, selbstständig', svg:
+    '<circle cx="50" cy="50" r="40" fill="#1e88e5"/><circle cx="50" cy="50" r="28" fill="#fff"/><circle cx="50" cy="50" r="17" fill="#1e88e5"/><circle cx="50" cy="50" r="7" fill="#ffb300"/>' },
+  lernzeit: { name: 'Lernzeit', sub: 'Nach deiner Roadmap', svg:
     '<rect x="10" y="10" width="36" height="36" rx="8" fill="#1e88e5" opacity=".85"/><rect x="54" y="10" width="36" height="36" rx="8" fill="#43a047" opacity=".85"/>' +
     '<rect x="10" y="54" width="36" height="36" rx="8" fill="#00838f" opacity=".85"/><rect x="54" y="54" width="36" height="36" rx="8" fill="#ffb300" opacity=".85"/>' +
     '<path d="M22 28 l6 6 12-12" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-    '<path d="M66 72 l6 6 12-12" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' }
+    '<path d="M66 72 l6 6 12-12" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' },
+  mach3: { name: 'Mach3' },
+  mach7: { name: 'Mach7' },
+  sicher: { name: 'Sicherheits­unterweisung', sub: 'Alle hören zu', svg:
+    '<svg x="4" y="8" width="92" height="84" viewBox="0 0 600 524"><use href="#tbTri"/></svg>' }
 };
-const FO_KEYS = Object.keys(FOKUS);
-const FO_SHORT = { sicher: 'Unterweisung' }; // kurze Beschriftung für die Knöpfe
+// Stunden: [Knopf, Schritt, Abschnitt]
+const MS_STD = {
+  mach3: [['1', 'Problem und Plan', 'PLAN'], ['2', 'Prototyp und Probieren', 'BUILD'], ['3', 'Perfektionieren', 'BUILD'], ['Pitch', 'Vorstellen', 'PITCH']],
+  mach7: [['1', 'Problem', 'PLAN'], ['2', 'Plan', 'PLAN'], ['3', 'Prototyp', 'BUILD'], ['4', 'Prototyp', 'BUILD'], ['5', 'Probieren', 'BUILD'], ['6', 'Perfektionieren', 'BUILD'], ['7', 'Perfektionieren', 'BUILD'], ['Prep', 'Format wählen', 'PITCH'], ['Pitch', 'Vorstellen', 'PITCH']]
+};
+const MS_COL = { PLAN: '#fd9900', BUILD: '#fecc01', PITCH: '#9dce00' }; // wie auf den Aushängen Mach3 und Mach7
+const MS_HK = { mach3: 'h3', mach7: 'h7' };
+const msThemed = f => f === 'intro' || f === 'fokus';
+let msTwo = false; // schmale Kachel: zweite Auswahl sichtbar
+function msClean() {
+  // Stände von vor dem 26.12.2026 (S.fokus) übernehmen
+  const old = { dobot: ['fokus', 'robotik'], druck: ['fokus', 'druck'], arduino: ['fokus', 'arduino'], sicher: ['sicher', ''] }[S.fokus] || ['lernzeit', ''];
+  const m = S.ms && typeof S.ms === 'object' ? S.ms : { f: old[0], t: old[1] };
+  const h = (v, n) => Math.max(0, Math.min(n - 1, Math.round(+v || 0)));
+  S.ms = { f: MS_FORM[m.f] ? m.f : 'lernzeit', t: MS_THEMA[m.t] ? m.t : '', h3: h(m.h3, MS_STD.mach3.length), h7: h(m.h7, MS_STD.mach7.length) };
+}
+const msStdText = (f, i) => /^\d$/.test(MS_STD[f][i][0]) ? 'Stunde ' + MS_STD[f][i][0] : MS_STD[f][i][0];
+// Weg durch das Projekt: erledigt = Haken, heute = groß mit Rand, später = blass
+function msTrack(f, cur) {
+  const L = MS_STD[f], cw = L.map(x => f === 'mach3' ? 46 : x[0].length > 1 ? 38 : 25), W = cw.reduce((a, b) => a + b, 0), y = 52;
+  let x = 0, out = '', grp = {};
+  const xs = cw.map(w => { const c = x + w / 2; x += w; return c; });
+  L.forEach((e, i) => { const g = grp[e[2]] = grp[e[2]] || [1e9, 0]; g[0] = Math.min(g[0], xs[i] - cw[i] / 2 + 2); g[1] = Math.max(g[1], xs[i] + cw[i] / 2 - 2); });
+  for (const g in grp) {
+    const [a, b] = grp[g];
+    out += `<g class="fo-g"><path d="M${a} 30 v-6 h${b - a} v6" fill="none" stroke="${MS_COL[g]}" stroke-width="3" stroke-linejoin="round"/><text x="${(a + b) / 2}" y="17" text-anchor="middle" font-size="11.5" font-weight="850" fill="currentColor">${g}</text></g>`;
+  }
+  out += `<path d="M${xs[0]} ${y} H${xs[xs.length - 1]}" stroke="var(--line)" stroke-width="4"/>`;
+  L.forEach((e, i) => {
+    const now = i === cur, word = e[0].length > 1, h = now ? 25 : 19, w = word ? (now ? 37 : 32) : h, c = MS_COL[e[2]];
+    out += `<rect x="${xs[i] - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${i > cur ? 'var(--tile)' : c}" stroke="${now ? 'currentColor' : c}" stroke-width="${now ? 2.6 : 2}"/>`;
+    out += i < cur && !word ? `<path d="M${xs[i] - 4.5} ${y} l3.3 3.4 6-6.8" fill="none" stroke="#1b2430" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<text x="${xs[i]}" y="${y + (word ? 3.6 : now ? 5.4 : 4.2)}" text-anchor="middle" font-size="${word ? 10.5 : now ? 15 : 12}" font-weight="850" fill="${i > cur ? 'currentColor' : '#1b2430'}">${e[0]}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} 70" aria-hidden="true">${out}</svg>`;
+}
 function renderFokus() {
-  if (!FOKUS[S.fokus]) S.fokus = 'frei';
-  const f = FOKUS[S.fokus];
-  $('#foBig').innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${f.svg}</svg>`;
-  $('#foText').textContent = f.name;
-  $('#foSub').textContent = f.sub;
-  $('#tFokus').classList.toggle('has-sub', !!f.sub);
-  $('#tFokus').classList.toggle('long', f.name.length > 14);
-  $$('#foBtns .btn').forEach(b => b.classList.toggle('sel', b.dataset.fo === S.fokus));
+  msClean();
+  const m = S.ms, F = MS_FORM[m.f], T = $('#tFokus'), big = $('#foBig'), std = MS_STD[m.f], th = msThemed(m.f) && MS_THEMA[m.t];
+  const h = std ? m[MS_HK[m.f]] : 0;
+  let text = F.name, sub = F.sub, act = '';
+  if (std) {
+    const days = std.filter(e => e[0].length === 1).length;
+    text = F.name + ' · ' + msStdText(m.f, h); sub = std[h][1] + (h < days ? ' · noch ' + (days - h) : ''); act = 'Nächste Stunde';
+    big.innerHTML = msTrack(m.f, h);
+  } else {
+    if (msThemed(m.f)) act = 'Nächstes Thema';
+    if (th) text = th.name;
+    big.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${(th || F).svg}</svg>`;
+  }
+  if (act) { big.setAttribute('role', 'button'); big.setAttribute('aria-label', act); } else { big.removeAttribute('role'); big.removeAttribute('aria-label'); }
+  $('#foPill').textContent = F.name; $('#foText').textContent = text; $('#foSub').textContent = sub;
+  T.classList.toggle('has-sub', !!sub); T.classList.toggle('long', m.f === 'sicher');
+  T.classList.toggle('pill', !!th); T.classList.toggle('mach', !!std); T.classList.toggle('fix', !act);
+  T.classList.toggle('two', msTwo && !!act);
+  $$('#foForms .btn').forEach(b => { const on = b.dataset.f === m.f; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); });
+  const box = $('#foSub2'); box.hidden = !act; box.className = 'ctrl' + (std ? (std.length > 5 ? ' long' : '') : ' th');
+  const back = '<button class="btn back" data-a="back" aria-label="Zurück zur Auswahl" title="Zurück zur Auswahl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
+  const btn = (cls, key, on, label, inner) => `<button class="btn ${cls}${on ? ' sel' : ''}" ${key} aria-pressed="${on}" title="${label}" aria-label="${label}">${inner}</button>`;
+  box.innerHTML = !act ? '' : back + (std
+    ? `<button class="btn step" data-a="-1" aria-label="Vorige Stunde"${h ? '' : ' disabled'}>−</button><span class="fo-std">${msStdText(m.f, h)}</span><button class="btn step" data-a="1" aria-label="Nächste Stunde"${h < std.length - 1 ? '' : ' disabled'}>+</button>`
+      + std.map((e, i) => btn('n' + (e[0].length > 1 ? ' wide' : ''), `data-h="${i}"`, i === h, msStdText(m.f, i) + ': ' + e[1], e[0])).join('')
+    : Object.keys(MS_THEMA).map(k => btn('', `data-t="${k}"`, k === m.t, MS_THEMA[k].name, `<svg viewBox="0 0 100 100" aria-hidden="true">${MS_THEMA[k].svg}</svg><span class="lbl">${MS_THEMA[k].name}</span>`)).join(''));
 }
 function buildFokus() {
-  const box = $('#foBtns');
-  FO_KEYS.forEach(k => {
-    const b = document.createElement('button');
-    b.className = 'btn'; b.dataset.fo = k; b.title = FOKUS[k].name; b.setAttribute('aria-label', FOKUS[k].name);
-    b.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${FOKUS[k].svg}</svg><span class="lbl">${FO_SHORT[k] || FOKUS[k].name}</span>`;
-    b.addEventListener('click', () => { S.fokus = k; save(); renderFokus(); });
-    box.appendChild(b);
+  msClean();
+  $('#foForms').innerHTML = Object.keys(MS_FORM).map(k => `<button class="btn ${k}" data-f="${k}" title="${MS_FORM[k].name}" aria-label="${MS_FORM[k].name}">${k === 'sicher' ? `<svg viewBox="0 0 100 100" aria-hidden="true">${MS_FORM[k].svg}</svg>` : MS_FORM[k].name}</button>`).join('');
+  const go = () => { save(); renderFokus(); };
+  $('#foForms').addEventListener('click', e => { const b = e.target.closest('.btn'); if (!b) return; S.ms.f = b.dataset.f; msTwo = true; go(); });
+  $('#foSub2').addEventListener('click', e => {
+    const b = e.target.closest('.btn'), m = S.ms; if (!b) return;
+    if (b.dataset.a === 'back') msTwo = false;
+    else if (b.dataset.a) m[MS_HK[m.f]] += +b.dataset.a;
+    else if (b.dataset.h) m[MS_HK[m.f]] = +b.dataset.h;
+    else if (b.dataset.t) m.t = m.t === b.dataset.t ? '' : b.dataset.t;
+    go();
   });
-  $('#foBig').addEventListener('click', () => { S.fokus = FO_KEYS[(FO_KEYS.indexOf(S.fokus) + 1) % FO_KEYS.length]; save(); renderFokus(); });
+  $('#foBig').addEventListener('click', () => {
+    const m = S.ms, k = MS_HK[m.f], th = Object.keys(MS_THEMA);
+    if (k) m[k] = (m[k] + 1) % MS_STD[m.f].length;
+    else if (msThemed(m.f)) m.t = th[(th.indexOf(m.t) + 1) % th.length];
+    else return;
+    go();
+  });
 }
 
 /* ================= iPad & KI ================= */
@@ -2898,7 +3011,7 @@ function bind() {
     if (Array.isArray(S.allerg)) S.allerg = [];
     S.clean = false; // seit 17.12.2026 (Wunsch Daniel): nach dem Neustart ist „Nur Anzeige“ aus, damit man gleich einstellen kann
     // seit 08.12.2026 (Wunsch Daniel): Board blank – Markierungen bei APE, Sicherheitsregeln und Gefährdungen aus, Fokus frei
-    S.ape = []; S.rules = []; S.haz = []; S.fokus = 'frei'; S.raus = false;
+    S.ape = []; S.rules = []; S.haz = []; S.fokus = 'frei'; S.ms = null; S.raus = false;
     // seit 10.12.2026 (Wunsch Daniel): Verteilung im Aufräumplan leeren und dessen Sperre aufheben; Aufträge (S.clTasks), Anzahl der Nummern und PIN bleiben
     if (S.aufr && typeof S.aufr === 'object') S.aufr.a = []; S.clLock = false; S.clPrep = null;
     try { if (typeof IMGKEY !== 'undefined') { sessionStorage.removeItem(IMGKEY); sessionStorage.removeItem(IMGKEY + '.unterschrift'); } } catch (e) {}
@@ -3856,11 +3969,28 @@ const D = {
   'Holz': ['Wood', 'Bois'],
   'Robotik': ['Robotics', 'Robotique'],
   'Fokus': ['Focus', 'Focus'],
-  'Fokus wechseln': ['Change focus', 'Changer de focus'],
+  'MachSelbst': ['MachSelbst', 'MachSelbst'],
+  'Intro': ['Intro', 'Intro'],
+  'Lernzeit': ['Study time', 'Autonomie'],
+  'Smart Home': ['Smart home', 'Maison connectée'],
+  'Alle zusammen': ['All together', 'Tous ensemble'],
+  'Ein Thema, selbstständig': ['One topic, on your own', 'Un thème, en autonomie'],
+  'Nach deiner Roadmap': ['Follow your roadmap', 'Selon ta feuille de route'],
+  'Problem und Plan': ['Problem and plan', 'Problème et plan'],
+  'Prototyp und Probieren': ['Prototype and test', 'Prototype et test'],
+  'Perfektionieren': ['Improve', 'Améliorer'],
+  'Vorstellen': ['Present', 'Présenter'],
+  'Problem': ['Problem', 'Problème'],
+  'Plan': ['Plan', 'Plan'],
+  'Prototyp': ['Prototype', 'Prototype'],
+  'Probieren': ['Test', 'Tester'],
+  'Format wählen': ['Choose the format', 'Choisir le format'],
+  'Nächste Stunde': ['Next lesson', 'Séance suivante'],
+  'Vorige Stunde': ['Previous lesson', 'Séance précédente'],
+  'Nächstes Thema': ['Next topic', 'Thème suivant'],
+  'Zurück zur Auswahl': ['Back to selection', 'Retour au choix'],
   'Dobot': ['Dobot', 'Dobot'],
   '3D-Druck': ['3D printing', 'Impression 3D'],
-  'Freie Wahl': ['Free choice', 'Libre choix'],
-  'Kein Fokus': ['No focus', 'Pas de focus'],
   'Arduino': ['Arduino', 'Arduino'],
   'Wähle die APE für die heutige Arbeit.': ['Choose the workstation set-up for today.', 'Choisis l’aménagement du poste pour aujourd’hui.'],
   'Metall': ['Metal', 'Métal'],
@@ -4323,11 +4453,28 @@ const ES = {
   "Holz": "Madera",
   "Robotik": "Robótica",
   "Fokus": "Enfoque",
-  "Fokus wechseln": "Cambiar enfoque",
+  "MachSelbst": "MachSelbst",
+  "Intro": "Intro",
+  "Lernzeit": "Estudio",
+  "Smart Home": "Casa inteligente",
+  "Alle zusammen": "Todos juntos",
+  "Ein Thema, selbstständig": "Un tema, por tu cuenta",
+  "Nach deiner Roadmap": "Según tu hoja de ruta",
+  "Problem und Plan": "Problema y plan",
+  "Prototyp und Probieren": "Prototipo y prueba",
+  "Perfektionieren": "Mejorar",
+  "Vorstellen": "Presentar",
+  "Problem": "Problema",
+  "Plan": "Plan",
+  "Prototyp": "Prototipo",
+  "Probieren": "Probar",
+  "Format wählen": "Elegir el formato",
+  "Nächste Stunde": "Clase siguiente",
+  "Vorige Stunde": "Clase anterior",
+  "Nächstes Thema": "Tema siguiente",
+  "Zurück zur Auswahl": "Volver a la selección",
   "Dobot": "Dobot",
   "3D-Druck": "Impresión 3D",
-  "Freie Wahl": "Elección libre",
-  "Kein Fokus": "Sin enfoque",
   "Arduino": "Arduino",
   "Wähle die APE für die heutige Arbeit.": "Elige el puesto de trabajo para hoy.",
   "Metall": "Metal",
@@ -4598,6 +4745,9 @@ const ES = {
 const oneEs = s => (ES[s] != null ? ES[s] : s);
 const CTX_ES = { 'Weiter': { tStart: 'Reanudar' } };
 const PES = [
+  [/^(?:(Mach[37]) · )?Stunde (\d)(?:: (.+))?$/, m => (m[1] ? m[1] + ' · ' : '') + 'Clase ' + m[2] + (m[3] ? ': ' + oneEs(m[3]) : '')],
+  [/^(.+) · noch (\d)$/, m => oneEs(m[1]) + ' · quedan ' + m[2]],
+  [/^(Prep|Pitch): (.+)$/, m => m[1] + ': ' + oneEs(m[2])],
   [/^Aufgabe · (.+)$/, m => 'Tarea · ' + oneEs(m[1])],
   [/^Aufgabe für „(.+)“ eintippen …$/, m => `Escribe la tarea para «${oneEs(m[1])}» …`],
   [/^Ende (\d{1,2}:\d{2}) Uhr$/, m => 'Termina a las ' + m[1]],
@@ -4626,6 +4776,9 @@ function trEs(s, el) {
 const CTX = { 'Weiter': { tStart: ['Resume', 'Reprendre'] } };
 const one = (i, s) => (D[s] ? D[s][i] : s);
 const P = [
+  [/^(?:(Mach[37]) · )?Stunde (\d)(?:: (.+))?$/, (i, m) => (m[1] ? m[1] + ' · ' : '') + ['Lesson ', 'Séance '][i] + m[2] + (m[3] ? [': ', ' : '][i] + one(i, m[3]) : '')],
+  [/^(.+) · noch (\d)$/, (i, m) => one(i, m[1]) + [' · ' + m[2] + ' left', ' · encore ' + m[2]][i]],
+  [/^(Prep|Pitch): (.+)$/, (i, m) => m[1] + [': ', ' : '][i] + one(i, m[2])],
   [/^Aufgabe · (.+)$/, (i, m) => ['Task · ', 'Consigne · '][i] + one(i, m[1])],
   [/^Aufgabe für „(.+)“ eintippen …$/, (i, m) => [`Type the task for “${one(i, m[1])}” …`, `Saisis la consigne pour « ${one(i, m[1])} » …`][i]],
   [/^Ende (\d{1,2}:\d{2}) Uhr$/, (i, m) => ['Ends ' + m[1], 'Fin à ' + m[1]][i]],
